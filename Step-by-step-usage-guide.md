@@ -37,16 +37,23 @@ To enable the configuration tool to interact with a specific Supply Chain Manage
 1. Make sure that you're working with the instance of Azure AD that is used by Supply Chain Management.
 1. In the Manage list, select App registrations.
 1. On the toolbar, select New registration to open the Register an application wizard.
+
 :::image type="content" source="AzureApplication1.png" alt-text="App registrations, menu 'New Registration'":::
+
 1. Enter a name for the application, select the Accounts in this organizational directory only option, and then select Register.
 1. Your new app registration is opened. Make a note of the Application (client) ID value, because you will need it later. This ID will be referred to later in this topic as the AppId.
+
 :::image type="content" source="AzureApplication2.png" alt-text="View application details":::
+
 1. In the **Manage list**, select **Certificate & secrets**. Then select one of the following buttons, depending on how you want to configure the app for authentication. (For more information, see the Authenticate by using a certificate or client secret section later in this topic.)
   
     - **Upload certificate** – Upload a certificate to use as a secret. We recommend this approach, because it's more secure and can also be automated more completely. If you're running the warehouse app on Windows devices, make a note of the Thumbprint value that is shown after you upload the certificate. You will need this value when you configure the certificate on Windows devices.
     - **New client secret** – Create a key by entering a key description and a duration in the Passwords section, and then select Add. Make a copy of the key, and store it securely.
-:::image type="content" source="AzureApplication3.png" alt-text="Application Certificates and Credentials":::
+
+    :::image type="content" source="AzureApplication3.png" alt-text="Application Certificates and Credentials":::
+
 1. For each of your application take a copy of both the secret the value and the ID and, and store it securely. You can only access the secret at the time when creating the key.
+
 :::image type="content" source="AzureApplication4.png" alt-text="Add new client secret":::
 
 ## Get the scale unit deployment tool
@@ -86,7 +93,9 @@ Once you have created the configuration file you need to copy the tool into a di
 
 Use a Command Promt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tools provides a command interface where you select the different operation using the keyboard. You might need to start the tool again after each command.
 
+
 :::image type="content" source="CLI1.png" alt-text="CLI command interface":::
+
 On the hub environment run the tool and run the following steps:
 
 If you find issues with using the tool that are not show self explanatory error messages, [please free to open an issue here](https://github.com/microsoft/SCMScaleUnitDevTools/issues).
