@@ -38,7 +38,7 @@ To enable the configuration tool to interact with a specific Supply Chain Manage
 1. In the Manage list, select App registrations.
 1. On the toolbar, select New registration to open the Register an application wizard.
 
-:::image type="content" source="AzureApplication1.png" alt-text="App registrations, menu 'New Registration'":::
+:::image type="content" source="https://user-images.githubusercontent.com/8451704/101079960-747c1980-35a8-11eb-821a-971007a26746.png" alt-text="App registrations, menu 'New Registration'":::
 
 1. Enter a name for the application, select the Accounts in this organizational directory only option, and then select Register.
 1. Your new app registration is opened. Make a note of the Application (client) ID value, because you will need it later. This ID will be referred to later in this topic as the AppId.
