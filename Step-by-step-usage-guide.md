@@ -172,7 +172,7 @@ On the hub or scale unit environment run the tool with the following commands to
 
 The command will return all running workloads with their status.
 
-![Workload status](https://user-images.githubusercontent.com/8451704/101081440-59120e00-35aa-11eb-92d9-360a3b81fd87.png
+![Workload status](https://user-images.githubusercontent.com/8451704/101081440-59120e00-35aa-11eb-92d9-360a3b81fd87.png)
 
 On the hub or scale unit environment run the tool with the following commands to see that workload installation status on the scale unit:
 
