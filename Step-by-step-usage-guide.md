@@ -26,10 +26,10 @@ The tool is provided as a command line interface to initiate configuration activ
 
 ## Prerequisites
 
-Create an Application in Azure Active Directory
-The access of the configuration tool to the development environments for hub and scale units is controlled by an Azure Active Directory application.
+Create two Applications in Azure Active Directory
+The first one will control the access of the configuration tool to the development environments for hub and scale units. The second will provide the authorization for the data flow between hub and the scale unit.
 
-To enable the configuration tool to interact with a specific Supply Chain Management server, you must register a web service application for the Supply Chain Management tenant in Azure Active Directory (Azure AD). The following procedure shows one way to complete this task. For detailed information and alternatives, see the links after the procedure.
+The following procedure shows one way to complete this task. For detailed information and alternatives, see the links after the procedure.
 
 1. In a web browser, go to <https://portal.azure.com>.
 1. Enter the name and password of the user who has access to the Azure subscription.
@@ -47,10 +47,10 @@ To enable the configuration tool to interact with a specific Supply Chain Manage
 
 1. In the **Manage list**, select **Certificate & secrets**. Then select one of the following buttons, depending on how you want to configure the app for authentication. (For more information, see the Authenticate by using a certificate or client secret section later in this topic.)
   
-    - **Upload certificate** – Upload a certificate to use as a secret. We recommend this approach, because it's more secure and can also be automated more completely. If you're running the warehouse app on Windows devices, make a note of the Thumbprint value that is shown after you upload the certificate. You will need this value when you configure the certificate on Windows devices.
-    - **New client secret** – Create a key by entering a key description and a duration in the Passwords section, and then select Add. Make a copy of the key, and store it securely.
+Use the option **New client secret** and create a key by entering a key description and a duration in the Passwords section, and then select Add. Make a copy of the key value which you need to enter in the configuration file.
+(Please note, the configuration tool does not support certificates yet.)
 
-    ![Application Certificates and Credentials](https://user-images.githubusercontent.com/8451704/101080347-fc622380-35a8-11eb-812a-fdde805dcd9a.png)
+![Application Certificates and Credentials](https://user-images.githubusercontent.com/8451704/101080347-fc622380-35a8-11eb-812a-fdde805dcd9a.png)
 
 1. For each of your application take a copy of both the secret the value and the ID and, and store it securely. You can only access the secret at the time when creating the key.
 
@@ -84,8 +84,8 @@ Please note: The current release the tools supports  ONLY 'LCSDevBox'. The updat
   - The field **HubIpAddress** should be left empty for the current release. It will be used for VPN based environments. 
   - In the field ScaleUnitDomain enter the FQDN of the scale unit environment in the format  'ScaleUnit.cloudax.dynamics.com', not including protocol or trailing '/'.
   - In the field  **ScaleUnitName** you can leave value to the default value or change to a name of your choice. It has no influence on the functionality of the scale unit. In a scale unit management user experience the scale unit would be shown with this name.
-  - In field **AppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
-  - In field **AppSecret** enter the application secret of the second Azure application.
+  - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
+  - In field **InterAOSAppSecret** enter the application secret of the second Azure application.
 
 ## Running the tool
 
