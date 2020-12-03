@@ -107,6 +107,8 @@ You use the configuration tool in the following steps:
 1. Select "1. Hub"
 1. Select "1. Stop services"
 
+    ![Command option for enabling an environment to act as a hub](https://user-images.githubusercontent.com/8451704/101080817-8ca06880-35a9-11eb-9f36-9aadf502d009.png
+
     The command will stop the service and the run the following command automatically "2. Configure Hub",  "3. Run DB Sync", "4. Start services"
 
 If no error has occurred, this environment is now ready to be configured to take the role of a Supply Chain Management hub.
@@ -170,21 +172,12 @@ On the hub or scale unit environment run the tool with the following commands to
 
 The command will return all running workloads with their status.
 
-```json
-SYS workload installation status: Running
-MES workload installation status: Running
-WES workload installation status: Running
-```
+![Workload status](https://user-images.githubusercontent.com/8451704/101081440-59120e00-35aa-11eb-92d9-360a3b81fd87.png
 
 On the hub or scale unit environment run the tool with the following commands to see that workload installation status on the scale unit:
 
 1. Select "4. Show workloads installation status"
 1. Select "1. Scale unit"
 
-```json
-SYS workload installation status: Running
-MES workload installation status: Running
-WES workload installation status: Running
-```
 
 When all workloads are in running status bot on hub and scale unit, the deployment is completed and you can test the workload functionality in the actual the environments.
