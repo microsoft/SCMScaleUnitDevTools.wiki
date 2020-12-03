@@ -31,28 +31,27 @@ The first one will control the access of the configuration tool to the developme
 
 The following procedure shows one way to complete this task. For detailed information and alternatives, see the links after the procedure.
 
-1. In a web browser, go to <https://portal.azure.com>.
-1. Enter the name and password of the user who has access to the Azure subscription.
-1. In the Azure portal, in the left navigation pane, select Azure Active Directory.
-1. Make sure that you're working with the instance of Azure AD that is used by Supply Chain Management.
-1. In the Manage list, select App registrations.
-1. On the toolbar, select New registration to open the Register an application wizard.
+* In a web browser, go to <https://portal.azure.com>.
+* Enter the name and password of the user who has access to the Azure subscription.
+* In the Azure portal, in the left navigation pane, select Azure Active Directory.
+* Make sure that you're working with the instance of Azure AD that is used by Supply Chain Management.
+* In the Manage list, select App registrations.
+* On the toolbar, select New registration to open the Register an application wizard.
 
 ![Azure App registrations, Menu 'New registration'](https://user-images.githubusercontent.com/8451704/101079960-747c1980-35a8-11eb-821a-971007a26746.png)
 
-1. Enter a name for the application, select the Accounts in this organizational directory only option, and then select Register.
-1. Your new app registration is opened. Make a note of the Application (client) ID value, because you will need it later. This ID will be referred to later in this topic as the AppId.
+* Enter a name for the application, select the Accounts in this organizational directory only option, and then select Register.
+* Your new app registration is opened. Make a note of the Application (client) ID value, because you will need it later. This ID will be referred to later in this topic as the AppId.
 
 ![View application details](https://user-images.githubusercontent.com/8451704/101080282-e48a9f80-35a8-11eb-8b8a-d658d3e121d1.png)
 
-1. In the **Manage list**, select **Certificate & secrets**. Then select one of the following buttons, depending on how you want to configure the app for authentication. (For more information, see the Authenticate by using a certificate or client secret section later in this topic.)
-  
+* In the **Manage list**, select **Certificate & secrets**. Then select one of the following buttons, depending on how you want to configure the app for authentication. (For more information, see the Authenticate by using a certificate or client secret section later in this topic.)
 Use the option **New client secret** and create a key by entering a key description and a duration in the Passwords section, and then select Add. Make a copy of the key value which you need to enter in the configuration file.
 (Please note, the configuration tool does not support certificates yet.)
 
 ![Application Certificates and Credentials](https://user-images.githubusercontent.com/8451704/101080347-fc622380-35a8-11eb-812a-fdde805dcd9a.png)
 
-1. For each of your application take a copy of both the secret the value and the ID and, and store it securely. You can only access the secret at the time when creating the key.
+* For each of your application take a copy of both the secret the value and the ID and, and store it securely. You can only access the secret at the time when creating the key.
 
 ![Add new client secret](https://user-images.githubusercontent.com/8451704/101080428-126fe400-35a9-11eb-9385-e2cd699a9bcd.png)
 
