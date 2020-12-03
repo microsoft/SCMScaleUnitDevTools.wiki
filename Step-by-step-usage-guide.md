@@ -43,18 +43,18 @@ To enable the configuration tool to interact with a specific Supply Chain Manage
 1. Enter a name for the application, select the Accounts in this organizational directory only option, and then select Register.
 1. Your new app registration is opened. Make a note of the Application (client) ID value, because you will need it later. This ID will be referred to later in this topic as the AppId.
 
-:::image type="content" source="AzureApplication2.png" alt-text="View application details":::
+![View application details](https://user-images.githubusercontent.com/8451704/101080282-e48a9f80-35a8-11eb-8b8a-d658d3e121d1.png)
 
 1. In the **Manage list**, select **Certificate & secrets**. Then select one of the following buttons, depending on how you want to configure the app for authentication. (For more information, see the Authenticate by using a certificate or client secret section later in this topic.)
   
     - **Upload certificate** – Upload a certificate to use as a secret. We recommend this approach, because it's more secure and can also be automated more completely. If you're running the warehouse app on Windows devices, make a note of the Thumbprint value that is shown after you upload the certificate. You will need this value when you configure the certificate on Windows devices.
     - **New client secret** – Create a key by entering a key description and a duration in the Passwords section, and then select Add. Make a copy of the key, and store it securely.
 
-    :::image type="content" source="AzureApplication3.png" alt-text="Application Certificates and Credentials":::
+    ![Application Certificates and Credentials](https://user-images.githubusercontent.com/8451704/101080347-fc622380-35a8-11eb-812a-fdde805dcd9a.png)
 
 1. For each of your application take a copy of both the secret the value and the ID and, and store it securely. You can only access the secret at the time when creating the key.
 
-:::image type="content" source="AzureApplication4.png" alt-text="Add new client secret":::
+![Add new client secret](https://user-images.githubusercontent.com/8451704/101080428-126fe400-35a9-11eb-9385-e2cd699a9bcd.png)
 
 ## Get the scale unit deployment tool
 
@@ -93,8 +93,7 @@ Once you have created the configuration file you need to copy the tool into a di
 
 Use a Command Promt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tools provides a command interface where you select the different operation using the keyboard. You might need to start the tool again after each command.
 
-
-:::image type="content" source="CLI1.png" alt-text="CLI command interface":::
+![CLI command interface](https://user-images.githubusercontent.com/8451704/101080489-24ea1d80-35a9-11eb-81f3-00a461b781e2.png)
 
 On the hub environment run the tool and run the following steps:
 
