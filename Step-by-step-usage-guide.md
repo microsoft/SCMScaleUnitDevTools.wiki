@@ -1,6 +1,4 @@
-# One-Box deployment guide for cloud scale units
-
-## Intro
+# Deployment guide for Scale Unit setup
 
 The multi-node supply chain topology for Dynamics 365 with Cloud and Edge Scale Units enables companies to execute mission critical manufacturing and distribution processes without interruptions.
 
@@ -32,6 +30,19 @@ In the current release of the tool, the workload configuration is maintained on 
 > > Legal entity: 'USMF', Site: '1' 
 
 You can modify the code to use a different workload configuration. Future enhancements will move the workload configuration to the configuration file (see ["Issue 4"](https://github.com/microsoft/SCMScaleUnitDevTools/issues/4)).
+
+## Table of Contents
+
+- [Deployment guide for Scale Unit setup](#deployment-guide-for-scale-unit-setup)
+  * [Prerequisites](#prerequisites)
+  * [Get the scale unit deployment tool](#get-the-scale-unit-deployment-tool)
+  * [Edit the configuration file for your hub and scale unit environments](#edit-the-configuration-file-for-your-hub-and-scale-unit-environments)
+  * [Running the tool](#running-the-tool)
+    + [1. Enable the Scale Unit feature on the Hub environment](#1-enable-the-scale-unit-feature-on-the-hub-environment)
+    + [2. Enable the Scale Unit feature on the Scale Unit environment](#2-enable-the-scale-unit-feature-on-the-scale-unit-environment)
+    + [3. Configure the Scale Unit and prepare for communication from Scale Unit to the Hub](#3-configure-the-scale-unit-and-prepare-for-communication-from-scale-unit-to-the-hub)
+    + [4. Create workloads](#4-create-workloads)
+    + [5. Validate workload installation](#5-validate-workload-installation)
 
 ## Prerequisites
 
