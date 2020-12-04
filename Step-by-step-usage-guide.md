@@ -2,13 +2,13 @@
 
 ## Intro
 
-The multi-node supply chain topology for Dynamics 365 with Cloud and edge scale units enables companies to execute mission critical manufacturing and distribution processes without interruptions.
+The multi-node supply chain topology for Dynamics 365 with Cloud and Edge Scale Units enables companies to execute mission critical manufacturing and distribution processes without interruptions.
 
-This tool helps partners with access to self hosted one-box development environments for Dynamics 365 Supply Chain management to configure two environments for cloud and edge preview. The tool supports environments that are LCS hosted and in the future as well VHD image based environments.
+This tool helps partners with access to self hosted one-box development environments for Dynamics 365 Supply Chain management to configure two environments for cloud and edge preview. The tool supports environments that are LCS-hosted and in the future as well as VHD-image-based environments.
 
 In cloud and edge development configuration one environment will the act as the hub the second a scale unit. 
 
-The tool has several functions
+The tool has several functions:
 
 - Configure two one-box environments to take the role of a hub and a scale unit
 - Declare one of the two environments to become the hub 
@@ -16,10 +16,10 @@ The tool has several functions
 - Assign the scale unit to the hub
 - Create workloads by configuring both hub and scale unit environments
 
-The tool is provided as a command line interface to initiate configuration activities. It expects a parameter file in XML format that you need to edit in the editor of your choice and provide parameter information for the following aspects of your development environments
+The tool is provided as a command line interface to initiate configuration activities. It expects a parameter file in XML format that you need to edit in the editor of your choice and provide parameter information for the following aspects of your development environments:
 
-- Configuration information of an AAD application needed for the configuration tool to control the hub and scale unit environments
-- Information for a "logical environment" which essentially is the configuration of a hub with scale units
+- Configuration information of an AAD application needed for the configuration tool to control the hub and scale unit environments.
+- Information for a "logical environment" which essentially is the configuration of a hub with scale unit(s).
 - Information for the Hub environment, its AOS endpoint and a AOS Id for managing the configuration changes on the hub.
 - Information for the scale unit environment, its AOS endpoint and scale unit information.
 - Workload definitions (limited to predefined workloads for demo data in the current release of the tool)
@@ -70,8 +70,8 @@ Start with the tool in a directory on the machine of hub environment using remot
 Taking a copy of the configuration file "UserConfig.sample.xml" and save it in the same directory as the configuration tool CLI.exe. Open the created file for editing in your favorite XML or text editor.
 You need to fill in the following pieces of information:
 
-- Under section **EnvironmentType** the type of the one-box environment needs to be set. We will have support for VHD based environments (use value 'OneBox') and LCS cloud hosted environments (use value 'LCSDevBox'). 
-Please note: The current release the tools supports  ONLY 'LCSDevBox'. The update for 'OneBox' is coming soon.
+- Under section **EnvironmentType** the type of the one-box environment needs to be set. We will have support for VHD based environments (use value 'VHD') and LCS-hosted environments (use value 'LCSHosted'). 
+Please note: The current release the tools supports ONLY 'LCSHosted'. The update for 'VHD' is coming soon.
 - Under section **AxDbName** the database name for the AX DB must be recorded. In the template file the value is prefilled with the default data base name 'AxDB'.
 - Under  section **AADConfiguration**  you need to enter information that grants the configuration tool the access to the one-box environments.
   - In field **AppId** enter the application ID of the first Azure application for the tool.
@@ -80,7 +80,7 @@ Please note: The current release the tools supports  ONLY 'LCSDevBox'. The updat
   - Optionally the field **AADTenantId** can be used to specify  the tenant, though if empty, the value from web.config will be used
 - Under the section **ScaleUnitConfiguration** you need to record information for the URLs for the environment that take the role of hub and scale unit and specify  the second Azure application that secures the communication between the AOSes.
   - In the field **HubDomain** enter the FQDN of the hub environment in the format 'ContosoHub.cloudax.dynamics.com', not including protocol or trailing '/'.
-  - The field **HubIpAddress** should be left empty for the current release. It will be used for VPN based environments. 
+  - The field **HubIpAddress** should be left empty for the current release. It will be used for VHD based environments. 
   - In the field ScaleUnitDomain enter the FQDN of the scale unit environment in the format  'ScaleUnit.cloudax.dynamics.com', not including protocol or trailing '/'.
   - In the field  **ScaleUnitName** you can leave value to the default value or change to a name of your choice. It has no influence on the functionality of the scale unit. In a scale unit management user experience the scale unit would be shown with this name.
   - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
@@ -90,7 +90,7 @@ Please note: The current release the tools supports  ONLY 'LCSDevBox'. The updat
 
 Once you have created the configuration file you need to copy the tool into a directory both on the hub and the scale unit. Make sure your configuration is in the came directory like the CLI.exe
 
-Use a Command Promt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tools provides a command interface where you select the different operation using the keyboard. You might need to start the tool again after each command.
+Use a Command Prompt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tools provides a command interface where you select the different operation using the keyboard. You might need to start the tool again after each command.
 
 ![CLI command interface](https://user-images.githubusercontent.com/8451704/101080489-24ea1d80-35a9-11eb-81f3-00a461b781e2.png)
 
