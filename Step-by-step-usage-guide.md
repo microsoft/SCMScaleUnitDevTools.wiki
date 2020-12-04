@@ -31,7 +31,7 @@ In the current release of the tool, the workload configuration is maintained on 
 > Manufacturing Execution:
 > > Legal entity: 'USMF', Site: '1' 
 
-You can modify the code to use a different workload configuration. Future enhancements will move the workload configuration to the configuration file.
+You can modify the code to use a different workload configuration. Future enhancements will move the workload configuration to the configuration file (see ["Issue 4"](https://github.com/microsoft/SCMScaleUnitDevTools/issues/4)).
 
 ## Prerequisites
 
