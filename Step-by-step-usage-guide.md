@@ -106,7 +106,7 @@ You use the configuration tool in the following steps:
 1. Select "1. Hub"
 1. Select "1. Stop services"
 
-    ![Command option for enabling an environment to act as a hub](https://user-images.githubusercontent.com/8451704/101080817-8ca06880-35a9-11eb-9f36-9aadf502d009.png
+    ![Command option for enabling an environment to act as a hub](https://user-images.githubusercontent.com/8451704/101080817-8ca06880-35a9-11eb-9f36-9aadf502d009.png)
 
     The command will stop the service and the run the following command automatically "2. Configure Hub",  "3. Run DB Sync", "4. Start services"
 
