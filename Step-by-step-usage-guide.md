@@ -80,7 +80,7 @@ Taking a copy of the configuration file "UserConfig.sample.xml" and save it in t
 You need to fill in the following pieces of information:
 
 - Under section **EnvironmentType** the type of the one-box environment needs to be set. We will have support for VHD based environments (use value 'VHD') and LCS-hosted environments (use value 'LCSHosted'). 
-Please note: The current release the tools supports ONLY 'LCSHosted'. The update for 'VHD' is coming soon.
+Please note: The current tools release only supports 'LCSHosted'. The update for 'VHD' is coming soon.
 - Under section **AxDbName** the database name for the AX DB must be recorded. In the template file the value is prefilled with the default data base name 'AxDB'.
 - Under  section **AADConfiguration**  you need to enter information that grants the configuration tool the access to the one-box environments.
   - In field **AppId** enter the application ID of the first Azure application for the tool.
@@ -97,19 +97,21 @@ Please note: The current release the tools supports ONLY 'LCSHosted'. The update
 
 ## Running the tool
 
-Once you have created the configuration file you need to copy the tool into a directory both on the hub and the scale unit. Make sure your configuration is in the came directory like the CLI.exe
+Once you have created the configuration file you need to copy the tool and configuration file to both the hub and the scale unit. Make sure your configuration (`UserConfig.xml`) is in the same directory as `CLI.exe`.
 
-Use a Command Prompt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tools provides a command interface where you select the different operation using the keyboard. You might need to start the tool again after each command.
+Use a Command Prompt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tool provides a command interface where you select the different operations using the keyboard. You might need to start the tool again after each command.
 
 ![CLI command interface](https://user-images.githubusercontent.com/8451704/101080489-24ea1d80-35a9-11eb-81f3-00a461b781e2.png)
 
-On the hub environment run the tool and run the following steps:
+In case of an error, follow the guidance presented by the tool to solve the issue(s) and go once more through the steps in the section - all actions are idempotent, but still take time.
 
-If you find issues with using the tool that are not show self explanatory error messages, [please free to open an issue here](https://github.com/microsoft/SCMScaleUnitDevTools/issues).
+> If you find issues with using the tool that are not show self explanatory error messages, [please free to open an issue here](https://github.com/microsoft/SCMScaleUnitDevTools/issues).
 
 You use the configuration tool in the following steps:
 
-### 1. Enable your future hub  and scale unit environments to take their roles
+### 1. Enable the Scale Unit feature on the Hub environment
+
+On the hub environment run the tool and run the following steps:
 
 1. Select "1. Enable the scale unit feature"
 1. Select "1. Hub"
@@ -117,11 +119,13 @@ You use the configuration tool in the following steps:
 
     ![Command option for enabling an environment to act as a hub](https://user-images.githubusercontent.com/8451704/101080817-8ca06880-35a9-11eb-9f36-9aadf502d009.png)
 
-    The command will stop the service and the run the following command automatically "2. Configure Hub",  "3. Run DB Sync", "4. Start services"
+    The command will stop the service and the run the remaining commands to complete the action.
 
 If no error has occurred, this environment is now ready to be configured to take the role of a Supply Chain Management hub.
 
-In case of an error, please follow the presented guidance to solve the situation and go once more through this the configuration steps in this section. You may also start with the first steps that as failed from the list of commands.
+In case of an error you may also start with the first step that failed from the list of steps.
+
+### 2. Enable the Scale Unit feature on the Scale Unit environment
 
 On the scale unit environment run the tool and run the following steps:
 
@@ -129,33 +133,29 @@ On the scale unit environment run the tool and run the following steps:
 1. Select "2. Scale Unit"
 1. Select "1. Stop services"
 
-    The command will stop the service and the run the following command automatically "2. Configure Scale Unit",  "3. Run DB Sync", "4. Start services"
+    The command will stop the service and the run the remaining commands to complete the action.
 
-If no error has occurred, this environment is now ready to be configured to the role of a Supply Chain Management scale unit.
+If no error has occurred, this environment is now ready to be configured to take the role of a Supply Chain Management scale unit.
 
-In case of an error, please follow the presented guidance to solve the situation and go once more through this the configuration steps in this section.
+In case of an error you may also start with the first step that failed from the list of steps.
 
-### 2. Configure the scale unit and prepare the communication between scale unit to the hub
+### 3. Configure the Scale Unit and prepare for communication from Scale Unit to the Hub
 
 On either the hub or the scale unit environment run the tool and run the following steps:
 
 1. Select "2. Configure scale unit"
 1. Select "1. Hub"
 
-If no error has occurred, your hub environment is now aware of the scale unit environment.
-
-In case of an error, please follow the presented guidance to solve the situation and go once more through this the configuration steps in this section.
+If no error has occurred, your hub environment is now configured as the hub in your Scale Unit setup.
 
 On either the hub or the scale unit environment run the tool and run the following steps:
 
 1. Select "2. Configure scale unit"
 1. Select "2. Scale unit"
 
-If no error has occurred, your scale unit environment is now aware of the hub environment.
+If no error has occurred, your scale unit environment is now as the spoke in your Scale Unit setup.
 
-In case of an error, please follow the presented guidance to solve the situation and go once more through this the configuration steps in this section.
-
-### 3. Create workloads
+### 4. Create workloads
 
 On either the hub or the scale unit environment you can create the workload information on the hub using the tool:
 
@@ -165,27 +165,26 @@ On either the hub or the scale unit environment you can create the workload info
 On either the hub or the scale unit environment you can create the workloads on the scale unit using the tool:
 
 1. Select "3. Install workloads on environment"
-1. Select "2. Scale unit "
+1. Select "2. Scale unit"
 
-If no error has occurred, your scale unit environment is now running the workloads and ownership of the respective processes has been transferred from the hub environment to the scale unit.
+If no error has occurred, your scale unit environment is now either initializing or already running the workloads and ownership of the respective business processes has been transferred from the hub environment to the scale unit.
 
-## Next steps
+### 5. Validate workload installation
 
 You can check that the workloads are running correctly on both the hub and scale unit environment.
 
-On the hub or scale unit environment run the tool with the following commands to see that workload connection status on the hub:
+On the hub or scale unit environment run the tool with the following commands to see the workload status on the hub:
 
 1. Select "4. Show workloads installation status"
 1. Select "1. Hub"
-
-The command will return all running workloads with their status.
-
-![Workload status](https://user-images.githubusercontent.com/8451704/101081440-59120e00-35aa-11eb-92d9-360a3b81fd87.png)
 
 On the hub or scale unit environment run the tool with the following commands to see that workload installation status on the scale unit:
 
 1. Select "4. Show workloads installation status"
 1. Select "1. Scale unit"
 
+The command will return all running workloads with their status.
 
-When all workloads are in running status bot on hub and scale unit, the deployment is completed and you can test the workload functionality in the actual the environments.
+![Workload status](https://user-images.githubusercontent.com/8451704/101081440-59120e00-35aa-11eb-92d9-360a3b81fd87.png)
+
+When all workloads are in "Running" status both on hub and scale unit, the deployment is completed and you can test the workload functionality in the actual environments.
