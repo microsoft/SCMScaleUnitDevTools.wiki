@@ -24,6 +24,15 @@ The tool is provided as a command line interface to initiate configuration activ
 - Information for the scale unit environment, its AOS endpoint and scale unit information.
 - Workload definitions (limited to predefined workloads for demo data in the current release of the tool)
 
+In the current release of the tool, the workload configuration is maintained on code (ScaleUnitManagement/WorkloadSetupOrchestrator/WorkloadInstanceManager.cs) and is not defined in the configuration file:
+> Warehouse management execution: 
+> > Legal entity: 'USMF', Site: '2', Warehouse: '24' 
+
+> Manufacturing Execution:
+> > Legal entity: 'USMF', Site: '1' 
+
+You can modify the code to use a different workload configuration. Future enhancements will move the workload configuration to the configuration file.
+
 ## Prerequisites
 
 Create two Applications in Azure Active Directory
