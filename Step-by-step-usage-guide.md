@@ -116,7 +116,7 @@ Use a Command Prompt under administrative permissions navigate to the directory 
 
 In case of an error, follow the guidance presented by the tool to solve the issue(s) and go once more through the steps in the section - all actions are idempotent, but still take time.
 
-> If you find issues with using the tool that are not show self explanatory error messages, [please free to open an issue here](https://github.com/microsoft/SCMScaleUnitDevTools/issues).
+> If you find issues with using the tool that are not showing self-explanatory error messages, [please feel free to open an issue here](https://github.com/microsoft/SCMScaleUnitDevTools/issues).
 
 You use the configuration tool in the following steps:
 
