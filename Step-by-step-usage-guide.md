@@ -19,17 +19,17 @@
 
 The multi-node supply chain topology for Dynamics 365 with Cloud and Edge Scale Units enables companies to execute mission critical manufacturing and distribution processes without interruptions.
 
-This tool helps partners with access to self hosted one-box development environments for Dynamics 365 Supply Chain management to configure two environments for cloud and edge preview. The tool supports environments that are LCS-hosted and in the future as well as VHD-image-based environments.
+This tool helps partners with access to self-hosted one-box development environments for Dynamics 365 Supply Chain management to configure two environments for cloud and edge preview. The tool supports environments that are LCS-hosted and in the future as well as VHD-image-based environments.
 
 In cloud and edge development configuration one environment will the act as the hub the second a scale unit. 
 
 The tool has several functions:
 
-- Configure two one-box environments to take the role of a hub and a scale unit
-- Declare one of the two environments to become the hub 
-- Declare the other of the two environment to become the scale unit and used as a subordinate to a hub
-- Assign the scale unit to the hub
-- Create workloads by configuring both hub and scale unit environments
+- Configure two one-box environments to take the role of a hub and a scale unit.
+- Declare one of the two environments to become the hub.
+- Declare the other of the two environments to become the scale unit and used as a subordinate to a hub.
+- Assign the scale unit to the hub.
+- Create workloads by configuring both hub and scale unit environments.
 
 The tool is provided as a command line interface to initiate configuration activities. It expects a parameter file in XML format that you need to edit in the editor of your choice and provide parameter information for the following aspects of your development environments:
 
@@ -65,7 +65,7 @@ The following procedure shows one way to complete this task. For detailed inform
 ![Azure App registrations, Menu 'New registration'](https://user-images.githubusercontent.com/8451704/101079960-747c1980-35a8-11eb-821a-971007a26746.png)
 
 * Enter a name for the application, select the Accounts in this organizational directory only option, and then select Register.
-* Your new app registration is opened. Make a note of the Application (client) ID value, because you will need it later. This ID will be referred to later in this topic as the AppId.
+* Your new app registration is opened. Make a note of the Application (client) ID value, because you will need it later. This ID will be referred to later in this topic as the 'AppId'.
 
 ![View application details](https://user-images.githubusercontent.com/8451704/101080282-e48a9f80-35a8-11eb-8b8a-d658d3e121d1.png)
 
@@ -75,21 +75,21 @@ Use the option **New client secret** and create a key by entering a key descript
 
 ![Application Certificates and Credentials](https://user-images.githubusercontent.com/8451704/101080347-fc622380-35a8-11eb-812a-fdde805dcd9a.png)
 
-* For each of your application take a copy of both the secret the value and the ID and, and store it securely. You can only access the secret at the time when creating the key.
+* For each of your application take a copy of both the secret the value and the ID and store it securely. You can only access the secret at the time when creating the key.
 
 ![Add new client secret](https://user-images.githubusercontent.com/8451704/101080428-126fe400-35a9-11eb-9385-e2cd699a9bcd.png)
 
-## Get the scale unit deployment tool
+## Getting the scale unit deployment tool
 
 Navigate to <https://github.com/microsoft/SCMScaleUnitDevTools> and download the latest release.
-Alternatively you can clone the repository and build the release yourself.
+Alternatively, you can clone the repository and build the release yourself.
 
 The tool comes with an example configuration file "UserConfig.sample.xml". You can take a copy of the file for editing and place a copy with name "UserConfig.xml" in the same directory as the tool CLI.exe. The configuration file contains a number of configuration sections where you among other need to specify App Id (from above) and information on your one-box environments for hub and scale unit.
 Once you have edited the configuration for your environment, you can use the tool with the same configuration both for Hub and scale unit environment. 
 
 Start with the tool in a directory on the machine of hub environment using remote desktop access. Edit the configuration file (see below).
 
-## Edit the configuration file for your hub and scale unit environments
+## Editing the configuration file for your hub and scale unit environments
 
 Taking a copy of the configuration file "UserConfig.sample.xml" and save it in the same directory as the configuration tool CLI.exe. Open the created file for editing in your favorite XML or text editor.
 You need to fill in the following pieces of information:
@@ -101,11 +101,11 @@ Please note: The current tools release only supports 'LCSHosted'. The update for
   - In field **AppId** enter the application ID of the first Azure application for the tool.
   - In field **AppSecret** enter the application secret of the first Azure application for the tool.
   - The field **Authority** need to carry the URL specifying the security authority for your tenant. It should be in the following format for a tenant called CONTOSO: <https://login.windows.net/CONTOSO.onmicrosoft.com>
-  - Optionally the field **AADTenantId** can be used to specify  the tenant, though if empty, the value from web.config will be used
+  - Optionally the field **AADTenantId** can be used to specify  the tenant, though if empty, the value from web.config will be used.
 - Under the section **ScaleUnitConfiguration** you need to record information for the URLs for the environment that take the role of hub and scale unit and specify  the second Azure application that secures the communication between the AOSes.
   - In the field **HubDomain** enter the FQDN of the hub environment in the format 'ContosoHub.cloudax.dynamics.com', not including protocol or trailing '/'.
   - The field **HubIpAddress** should be left empty for the current release. It will be used for VHD based environments. 
-  - In the field ScaleUnitDomain enter the FQDN of the scale unit environment in the format  'ScaleUnit.cloudax.dynamics.com', not including protocol or trailing '/'.
+  - In the field **ScaleUnitDomain** enter the FQDN of the scale unit environment in the format  'ScaleUnit.cloudax.dynamics.com', not including protocol or trailing '/'.
   - In the field  **ScaleUnitName** you can leave value to the default value or change to a name of your choice. It has no influence on the functionality of the scale unit. In a scale unit management user experience the scale unit would be shown with this name.
   - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
   - In field **InterAOSAppSecret** enter the application secret of the second Azure application.
@@ -124,7 +124,7 @@ In case of an error, follow the guidance presented by the tool to solve the issu
 
 You use the configuration tool in the following steps:
 
-### 1. Enable the Scale Unit feature on the Hub environment
+### 1. Enabling the Scale Unit feature on the Hub environment
 
 On the hub environment run the tool and run the following steps:
 
@@ -138,7 +138,7 @@ On the hub environment run the tool and run the following steps:
 
 If no error has occurred, this environment is now ready to be configured to take the role of a Supply Chain Management hub.
 
-In case of an error you may also start with the first step that failed from the list of steps.
+In case of an error, you may also start with the first step that failed from the list of steps.
 
 ### 2. Enable the Scale Unit feature on the Scale Unit environment
 
@@ -152,25 +152,25 @@ On the scale unit environment run the tool and run the following steps:
 
 If no error has occurred, this environment is now ready to be configured to take the role of a Supply Chain Management scale unit.
 
-In case of an error you may also start with the first step that failed from the list of steps.
+In case of an error, you may also start with the first step that failed from the list of steps.
 
 ### 3. Configure the Scale Unit and prepare for communication from Scale Unit to the Hub
 
-On either the hub or the scale unit environment run the tool and run the following steps:
+On either the hub or the scale unit environment commence the following steps in the tool:
 
 1. Select "2. Configure scale unit"
 1. Select "1. Hub"
 
 If no error has occurred, your hub environment is now configured as the hub in your Scale Unit setup.
 
-On either the hub or the scale unit environment run the tool and run the following steps:
+On either the hub or the scale unit environment run the tool with the following steps:
 
 1. Select "2. Configure scale unit"
 1. Select "2. Scale unit"
 
 If no error has occurred, your scale unit environment is now as the spoke in your Scale Unit setup.
 
-### 4. Create workloads
+### 4. Creating workloads
 
 On either the hub or the scale unit environment you can create the workload information on the hub using the tool:
 
@@ -184,7 +184,7 @@ On either the hub or the scale unit environment you can create the workloads on 
 
 If no error has occurred, your scale unit environment is now either initializing or already running the workloads and ownership of the respective business processes has been transferred from the hub environment to the scale unit.
 
-### 5. Validate workload installation
+### 5. Validating workload installation
 
 You can check that the workloads are running correctly on both the hub and scale unit environment.
 
@@ -202,4 +202,4 @@ The command will return all running workloads with their status.
 
 ![Workload status](https://user-images.githubusercontent.com/8451704/101081440-59120e00-35aa-11eb-92d9-360a3b81fd87.png)
 
-When all workloads are in "Running" status both on hub and scale unit, the deployment is completed and you can test the workload functionality in the actual environments.
+When all workloads are in "Running" status both on hub and scale unit, the deployment is completed, and you can test the workload functionality in the actual environments.
