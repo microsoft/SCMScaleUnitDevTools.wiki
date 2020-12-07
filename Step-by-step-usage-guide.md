@@ -3,7 +3,6 @@
 ## Table of Contents
 
 - [Deployment guide for Scale Unit setup](#deployment-guide-for-scale-unit-setup)
-  * [Table of Contents](#table-of-contents)
   * [Introduction](#introduction)
   * [Prerequisites](#prerequisites)
   * [Accessing the scale unit deployment tool](#accessing-the-scale-unit-deployment-tool)
@@ -12,8 +11,8 @@
     + [1. Enabling the Scale Unit feature on the Hub environment](#1-enabling-the-scale-unit-feature-on-the-hub-environment)
     + [2. Enabling the Scale Unit feature on the Scale Unit environment](#2-enabling-the-scale-unit-feature-on-the-scale-unit-environment)
     + [3. Configuring the Scale Unit and prepare for communication from Scale Unit to the Hub](#3-configuring-the-scale-unit-and-prepare-for-communication-from-scale-unit-to-the-hub)
-    + [4. Creating workloads](#4-create-workloads)
-    + [5. Validating workload installation](#5-validate-workload-installation)
+    + [4. Creating workloads](#4-creating-workloads)
+    + [5. Validating workload installation](#5-validating-workload-installation)
 
 ## Introduction
 
