@@ -7,11 +7,11 @@
 - [Accessing the scale unit deployment tool](#accessing-the-scale-unit-deployment-tool)
 - [Editing the configuration file for your hub and scale unit environments](#editing-the-configuration-file-for-your-hub-and-scale-unit-environments)
 - [Running the tool](#running-the-tool)
-  * [1. Enabling the Scale Unit feature on the Hub environment](#1-enabling-the-scale-unit-feature-on-the-hub-environment)
-  * [2. Enabling the Scale Unit feature on the Scale Unit environment](#2-enabling-the-scale-unit-feature-on-the-scale-unit-environment)
-  * [3. Configuring the Scale Unit and prepare for communication from Scale Unit to the Hub](#3-configuring-the-scale-unit-and-prepare-for-communication-from-scale-unit-to-the-hub)
+  * [1. Enabling the hub environment to support scale units](#1-enabling-the-hub-environmens-to-support-scale-units)
+  * [2. Enabling the scale unit environment](#2-enabling-the-scale-unit-environment)
+  * [3. Connecting the scale unit to the hub](#3-connecting-the-scale-unit-to-the-hub)
   * [4. Creating workloads](#4-creating-workloads)
-  * [5. Validating workload installation](#5-validating-workload-installation)
+  * [5. Validating workload status](#5-validating-workload-status)
 
 ## Introduction
 
@@ -122,7 +122,7 @@ In case of an error, follow the guidance presented by the tool to solve the issu
 
 You use the configuration tool in the following steps:
 
-### 1. Enabling the Scale Unit feature on the Hub environment
+### 1. Enabling the hub environment to support scale units
 
 On the hub environment run the tool and run the following steps:
 
@@ -138,7 +138,7 @@ If no error has occurred, this environment is now ready to be configured to take
 
 In case of an error, you may also start with the first step that failed from the list of steps.
 
-### 2. Enabling the Scale Unit feature on the Scale Unit environment
+### 2. Enabling the scale unit environment
 
 On the scale unit environment run the tool and run the following steps:
 
@@ -152,7 +152,7 @@ If no error has occurred, this environment is now ready to be configured to take
 
 In case of an error, you may also start with the first step that failed from the list of steps.
 
-### 3. Configuring the Scale Unit and prepare for communication from Scale Unit to the Hub
+### 3. Connecting the scale unit to the hub
 
 On either the hub or the scale unit environment commence the following steps in the tool:
 
@@ -182,7 +182,7 @@ On either the hub or the scale unit environment you can create the workloads on 
 
 If no error has occurred, your scale unit environment is now either initializing or already running the workloads and ownership of the respective business processes has been transferred from the hub environment to the scale unit.
 
-### 5. Validating workload installation
+### 5. Validating workload status
 
 You can check that the workloads are running correctly on both the hub and scale unit environment.
 
