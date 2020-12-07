@@ -1,4 +1,4 @@
-# Deployment guide for scale unit and workloads
+# One-box deployment guide for scale unit and workloads
 
 ## Table of Contents
 
