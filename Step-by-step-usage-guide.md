@@ -6,14 +6,14 @@
   * [Table of Contents](#table-of-contents)
   * [Introduction](#introduction)
   * [Prerequisites](#prerequisites)
-  * [Get the scale unit deployment tool](#get-the-scale-unit-deployment-tool)
-  * [Edit the configuration file for your hub and scale unit environments](#edit-the-configuration-file-for-your-hub-and-scale-unit-environments)
+  * [Accessing the scale unit deployment tool](#accessing-the-scale-unit-deployment-tool)
+  * [Editing the configuration file for your hub and scale unit environments](#editing-the-configuration-file-for-your-hub-and-scale-unit-environments)
   * [Running the tool](#running-the-tool)
-    + [1. Enable the Scale Unit feature on the Hub environment](#1-enable-the-scale-unit-feature-on-the-hub-environment)
-    + [2. Enable the Scale Unit feature on the Scale Unit environment](#2-enable-the-scale-unit-feature-on-the-scale-unit-environment)
-    + [3. Configure the Scale Unit and prepare for communication from Scale Unit to the Hub](#3-configure-the-scale-unit-and-prepare-for-communication-from-scale-unit-to-the-hub)
-    + [4. Create workloads](#4-create-workloads)
-    + [5. Validate workload installation](#5-validate-workload-installation)
+    + [1. Enabling the Scale Unit feature on the Hub environment](#1-enabling-the-scale-unit-feature-on-the-hub-environment)
+    + [2. Enabling the Scale Unit feature on the Scale Unit environment](#2-enabling-the-scale-unit-feature-on-the-scale-unit-environment)
+    + [3. Configuring the Scale Unit and prepare for communication from Scale Unit to the Hub](#3-configuring-the-scale-unit-and-prepare-for-communication-from-scale-unit-to-the-hub)
+    + [4. Creating workloads](#4-create-workloads)
+    + [5. Validating workload installation](#5-validate-workload-installation)
 
 ## Introduction
 
@@ -79,7 +79,7 @@ Use the option **New client secret** and create a key by entering a key descript
 
 ![Add new client secret](https://user-images.githubusercontent.com/8451704/101080428-126fe400-35a9-11eb-9385-e2cd699a9bcd.png)
 
-## Getting the scale unit deployment tool
+## Accessing the scale unit deployment tool
 
 Navigate to <https://github.com/microsoft/SCMScaleUnitDevTools> and download the latest release.
 Alternatively, you can clone the repository and build the release yourself.
@@ -140,7 +140,7 @@ If no error has occurred, this environment is now ready to be configured to take
 
 In case of an error, you may also start with the first step that failed from the list of steps.
 
-### 2. Enable the Scale Unit feature on the Scale Unit environment
+### 2. Enabling the Scale Unit feature on the Scale Unit environment
 
 On the scale unit environment run the tool and run the following steps:
 
@@ -154,7 +154,7 @@ If no error has occurred, this environment is now ready to be configured to take
 
 In case of an error, you may also start with the first step that failed from the list of steps.
 
-### 3. Configure the Scale Unit and prepare for communication from Scale Unit to the Hub
+### 3. Configuring the Scale Unit and prepare for communication from Scale Unit to the Hub
 
 On either the hub or the scale unit environment commence the following steps in the tool:
 
