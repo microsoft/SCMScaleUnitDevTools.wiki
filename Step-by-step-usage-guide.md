@@ -1,4 +1,4 @@
-# Deployment guide for Scale Unit setup
+# Deployment guide for scale unit and workloads
 
 ## Table of Contents
 
