@@ -17,7 +17,7 @@
 
 The multi-node supply chain topology for Dynamics 365 with Cloud and Edge Scale Units enables companies to execute mission critical manufacturing and distribution processes without interruptions.
 
-This tool helps partners with access to self-hosted one-box development environments for Dynamics 365 Supply Chain management to configure two environments for cloud and edge preview. The tool supports environments that are LCS-hosted and in the future as well as VHD-image-based environments.
+This tool helps partners with access to self-hosted one-box development environments for Dynamics 365 Supply Chain management to configure two environments for cloud and edge preview. The tool supports environments that are LCS-hosted and VHD-image-based environments.
 
 In cloud and edge development configuration one environment will the act as the hub the second a scale unit. 
 
@@ -92,17 +92,20 @@ Start with the tool in a directory on the machine of hub environment using remot
 Taking a copy of the configuration file "UserConfig.sample.xml" and save it in the same directory as the configuration tool CLI.exe. Open the created file for editing in your favorite XML or text editor.
 You need to fill in the following pieces of information:
 
-- Under section **EnvironmentType** the type of the one-box environment needs to be set. We will have support for VHD based environments (use value 'VHD') and LCS-hosted environments (use value 'LCSHosted'). 
-Please note: The current tools release only supports 'LCSHosted'. The update for 'VHD' is coming soon.
+- Under section **EnvironmentType** the type of the one-box environment needs to be set. For VHD-based environments use value `VHD`, and for LCS-hosted environments use value `LCSHosted`. *(The tool currently only supports matching environment types, i.e. both hub and scale unit(s) are `VHD` or `LCSHosted`)*.
 - Under section **AxDbName** the database name for the AX DB must be recorded. In the template file the value is prefilled with the default data base name 'AxDB'.
 - Under  section **AADConfiguration**  you need to enter information that grants the configuration tool the access to the one-box environments.
   - In field **AppId** enter the application ID of the first Azure application for the tool.
   - In field **AppSecret** enter the application secret of the first Azure application for the tool.
   - The field **Authority** need to carry the URL specifying the security authority for your tenant. It should be in the following format for a tenant called CONTOSO: <https://login.windows.net/CONTOSO.onmicrosoft.com>
-  - Optionally the field **AADTenantId** can be used to specify  the tenant, though if empty, the value from web.config will be used.
+  - The field **AADTenantId** is ignored for `LCSHosted`-type environments.
+    - For `VHD`: set this to an AAD Tenant you have control over in Azure to allow creating and trusting AAD Apps for the tool and inter-AOS communication. If empty, the current value in `web.config` will be used.
+  - The field **AzureStorageConnectionString** is ignored for `LCSHosted`-type environments.
+    - For `VHD`: set this to an Azure storage account's connection string (this is needed to let Scale Unit(s) download data packages from the Hub).
 - Under the section **ScaleUnitConfiguration** you need to record information for the URLs for the environment that take the role of hub and scale unit and specify  the second Azure application that secures the communication between the AOSes.
   - In the field **HubDomain** enter the FQDN of the hub environment in the format 'ContosoHub.cloudax.dynamics.com', not including protocol or trailing '/'.
-  - The field **HubIpAddress** should be left empty for the current release. It will be used for VHD based environments. 
+  - The field **HubIpAddress** is ignored for `LCSHosted`-type environments.
+    - For `VHD`: set this to the IP-address of the Hub environment.
   - In the field **ScaleUnitDomain** enter the FQDN of the scale unit environment in the format  'ScaleUnit.cloudax.dynamics.com', not including protocol or trailing '/'.
   - In the field  **ScaleUnitName** you can leave value to the default value or change to a name of your choice. It has no influence on the functionality of the scale unit. In a scale unit management user experience the scale unit would be shown with this name.
   - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
