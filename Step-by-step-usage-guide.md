@@ -100,6 +100,7 @@ You need to fill in the following pieces of information:
   - The field **Authority** need to carry the URL specifying the security authority for your tenant. It should be in the following format for a tenant called CONTOSO: <https://login.windows.net/CONTOSO.onmicrosoft.com>
   - The field **AADTenantId** is ignored for `LCSHosted`-type environments.
     - For `VHD`: set this to an AAD Tenant you have control over in Azure to allow creating and trusting AAD Apps for the tool and inter-AOS communication. If empty, the current value in `web.config` will be used.
+      > Make sure to provision the administrator user to the configured tenant (it will change the value found in Web.config). See [this documentation](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/access-instances#provisioning-the-administrator-user) for more information.
   - The field **AzureStorageConnectionString** is ignored for `LCSHosted`-type environments.
     - For `VHD`: set this to an Azure storage account's connection string (this is needed to let Scale Unit(s) download data packages from the Hub).
 - Under the section **ScaleUnitConfiguration** you need to record information for the URLs for the environment that take the role of hub and scale unit and specify  the second Azure application that secures the communication between the AOSes.
