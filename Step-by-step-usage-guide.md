@@ -1,135 +1,148 @@
-# One-Box deployment guide for cloud scale units
+# One-box deployment guide for scale unit and workloads
 
-## Intro
+## Table of Contents
 
-The multi-node supply chain topology for Dynamics 365 with Cloud and edge scale units enables companies to execute mission critical manufacturing and distribution processes without interruptions.
+- [Introduction](#introduction)
+- [Prerequisites](#prerequisites)
+- [Accessing the scale unit deployment tool](#accessing-the-scale-unit-deployment-tool)
+- [Editing the configuration file for your hub and scale unit environments](#editing-the-configuration-file-for-your-hub-and-scale-unit-environments)
+- [Running the tool](#running-the-tool)
+  * [1. Enabling the hub environment to support scale units](#1-enabling-the-hub-environment-to-support-scale-units)
+  * [2. Enabling the scale unit environment](#2-enabling-the-scale-unit-environment)
+  * [3. Connecting the scale unit to the hub](#3-connecting-the-scale-unit-to-the-hub)
+  * [4. Creating workloads](#4-creating-workloads)
+  * [5. Validating workload status](#5-validating-workload-status)
 
-This tool helps partners with access to self hosted one-box development environments for Dynamics 365 Supply Chain management to configure two environments for cloud and edge preview. The tool supports environments that are LCS hosted and in the future as well VHD image based environments.
+## Introduction
 
-In cloud and edge development configuration one environment will the act as the hub the second a scale unit.
+The multi-node supply chain topology for Dynamics 365 with Cloud and Edge Scale Units enables companies to execute mission critical manufacturing and distribution processes without interruptions.
 
-The tool has several functions
+This tool helps partners with access to self-hosted one-box development environments for Dynamics 365 Supply Chain management to configure two environments for cloud and edge preview. The tool supports environments that are LCS-hosted and VHD-image-based environments.
 
-- Configure two one-box environments to take the role of a hub and a scale unit
-- Declare one of the two environments to become the hub 
-- Declare the other of the two environment to become the scale unit and used as a subordinate to a hub
-- Assign the scale unit to the hub
-- Create workloads by configuring both hub and scale unit environments
+In cloud and edge development configuration one environment will the act as the hub the second a scale unit. 
 
-The tool is provided as a command line interface to initiate configuration activities. It expects a parameter file in XML format that you need to edit in the editor of your choice and provide parameter information for the following aspects of your development environments
+The tool has several functions:
 
-- Configuration information of an AAD application needed for the configuration tool to control the hub and scale unit environments
-- Information for a "logical environment" which essentially is the configuration of a hub with scale units
+- Configure two one-box environments to take the role of a hub and a scale unit.
+- Declare one of the two environments to become the hub.
+- Declare the other of the two environments to become the scale unit and used as a subordinate to a hub.
+- Assign the scale unit to the hub.
+- Create workloads by configuring both hub and scale unit environments.
+
+The tool is provided as a command line interface to initiate configuration activities. It expects a parameter file in XML format that you need to edit in the editor of your choice and provide parameter information for the following aspects of your development environments:
+
+- Configuration information of an AAD application needed for the configuration tool to control the hub and scale unit environments.
+- Information for a "logical environment" which essentially is the configuration of a hub with scale unit(s).
 - Information for the Hub environment, its AOS endpoint and a AOS Id for managing the configuration changes on the hub.
 - Information for the scale unit environment, its AOS endpoint and scale unit information.
-- Workload definitions
+- Workload definitions (limited to predefined workloads for demo data in the current release of the tool)
+
+In the current release of the tool, the workload configuration is maintained on code (ScaleUnitManagement/WorkloadSetupOrchestrator/WorkloadInstanceManager.cs) and is not defined in the configuration file:
+> Warehouse management execution: 
+> > Legal entity: 'USMF', Site: '2', Warehouse: '24' 
+
+> Manufacturing Execution:
+> > Legal entity: 'USMF', Site: '1' 
+
+You can modify the code to use a different workload configuration. Future enhancements will move the workload configuration to the configuration file (see ["Issue 4"](https://github.com/microsoft/SCMScaleUnitDevTools/issues/4)).
 
 ## Prerequisites
 
-Create an Application in Azure Active Directory
-The access of the configuration tool to the development environments for hub and scale units is controlled by an Azure Active Directory application.
+Create two Applications in Azure Active Directory
+The first one will control the access of the configuration tool to the development environments for hub and scale units. The second will provide the authorization for the data flow between hub and the scale unit.
 
-To enable the configuration tool to interact with a specific Supply Chain Management server, you must register a web service application for the Supply Chain Management tenant in Azure Active Directory (Azure AD). The following procedure shows one way to complete this task. For detailed information and alternatives, see the links after the procedure.
+The following procedure shows one way to complete this task. For detailed information and alternatives, see the links after the procedure.
 
-1. In a web browser, go to <https://portal.azure.com>.
-1. Enter the name and password of the user who has access to the Azure subscription.
-1. In the Azure portal, in the left navigation pane, select Azure Active Directory.
-1. Make sure that you're working with the instance of Azure AD that is used by Supply Chain Management.
-1. In the Manage list, select App registrations.
-1. On the toolbar, select New registration to open the Register an application wizard.
+* In a web browser, go to <https://portal.azure.com>.
+* Enter the name and password of the user who has access to the Azure subscription.
+* In the Azure portal, in the left navigation pane, select Azure Active Directory.
+* Make sure that you're working with the instance of Azure AD that is used by Supply Chain Management.
+* In the Manage list, select App registrations.
+* On the toolbar, select New registration to open the Register an application wizard.
 
-:::image type="content" source="AzureApplication1.png" alt-text="App registrations, menu 'New Registration'":::
+![Azure App registrations, Menu 'New registration'](https://user-images.githubusercontent.com/8451704/101079960-747c1980-35a8-11eb-821a-971007a26746.png)
 
-1. Enter a name for the application, select the Accounts in this organizational directory only option, and then select Register.
-1. Your new app registration is opened. Make a note of the Application (client) ID value, because you will need it later. This ID will be referred to later in this topic as the AppId.
+* Enter a name for the application, select the Accounts in this organizational directory only option, and then select Register.
+* Your new app registration is opened. Make a note of the Application (client) ID value, because you will need it later. This ID will be referred to later in this topic as the 'AppId'.
 
-:::image type="content" source="AzureApplication2.png" alt-text="View application details":::
+![View application details](https://user-images.githubusercontent.com/8451704/101080282-e48a9f80-35a8-11eb-8b8a-d658d3e121d1.png)
 
-1. In the **Manage list**, select **Certificate & secrets**. Then select one of the following buttons, depending on how you want to configure the app for authentication. (For more information, see the Authenticate by using a certificate or client secret section later in this topic.)
-  
-    - **Upload certificate** – Upload a certificate to use as a secret. We recommend this approach, because it's more secure and can also be automated more completely. If you're running the warehouse app on Windows devices, make a note of the Thumbprint value that is shown after you upload the certificate. You will need this value when you configure the certificate on Windows devices.
-    - **New client secret** – Create a key by entering a key description and a duration in the Passwords section, and then select Add. Make a copy of the key, and store it securely.
+* In the **Manage list**, select **Certificate & secrets**. Then select one of the following buttons, depending on how you want to configure the app for authentication. (For more information, see the Authenticate by using a certificate or client secret section later in this topic.)
+Use the option **New client secret** and create a key by entering a key description and a duration in the Passwords section, and then select Add. Make a copy of the key value which you need to enter in the configuration file.
+(Please note, the configuration tool does not support certificates yet.)
 
-    :::image type="content" source="AzureApplication3.png" alt-text="Application Certificates and Credentials":::
+![Application Certificates and Credentials](https://user-images.githubusercontent.com/8451704/101080347-fc622380-35a8-11eb-812a-fdde805dcd9a.png)
 
-1. For each of your application take a copy of both the secret the value and the ID and, and store it securely. You can only access the secret at the time when creating the key.
+* For each of your application take a copy of both the secret the value and the ID and store it securely. You can only access the secret at the time when creating the key.
 
-    :::image type="content" source="AzureApplication4.png" alt-text="Add new client secret":::
+![Add new client secret](https://user-images.githubusercontent.com/8451704/101080428-126fe400-35a9-11eb-9385-e2cd699a9bcd.png)
 
-## Get the scale unit deployment tool
+## Accessing the scale unit deployment tool
 
 Navigate to <https://github.com/microsoft/SCMScaleUnitDevTools> and download the latest release.
-Alternatively you can clone the repository and build the release yourself.
+Alternatively, you can clone the repository and build the release yourself.
 
 The tool comes with an example configuration file "UserConfig.sample.xml". You can take a copy of the file for editing and place a copy with name "UserConfig.xml" in the same directory as the tool CLI.exe. The configuration file contains a number of configuration sections where you among other need to specify App Id (from above) and information on your one-box environments for hub and scale unit.
-Once you have edited the configuration for your environment, you can use the tool with the same configuration both for Hub and scale unit environment.
+Once you have edited the configuration for your environment, you can use the tool with the same configuration both for Hub and scale unit environment. 
 
 Start with the tool in a directory on the machine of hub environment using remote desktop access. Edit the configuration file (see below).
 
-## Edit the configuration file for your hub and scale unit environments
+## Editing the configuration file for your hub and scale unit environments
 
 Taking a copy of the configuration file "UserConfig.sample.xml" and save it in the same directory as the configuration tool CLI.exe. Open the created file for editing in your favorite XML or text editor.
 You need to fill in the following pieces of information:
 
-- Under section **EnvironmentType** the type of the one-box environment needs to be set. We will have support for VHD based environments (use value 'OneBox') and LCS cloud hosted environments (use value 'LCSDevBox'). 
-Please note: The current release the tools supports  ONLY 'LCSDevBox'. The update for 'OneBox' is coming soon.
+- Under section **EnvironmentType** the type of the one-box environment needs to be set. For VHD-based environments use value `VHD`, and for LCS-hosted environments use value `LCSHosted`. *(The tool currently only supports matching environment types, i.e. both hub and scale unit(s) are `VHD` or `LCSHosted`)*.
 - Under section **AxDbName** the database name for the AX DB must be recorded. In the template file the value is prefilled with the default data base name 'AxDB'.
 - Under  section **AADConfiguration**  you need to enter information that grants the configuration tool the access to the one-box environments.
   - In field **AppId** enter the application ID of the first Azure application for the tool.
   - In field **AppSecret** enter the application secret of the first Azure application for the tool.
   - The field **Authority** need to carry the URL specifying the security authority for your tenant. It should be in the following format for a tenant called CONTOSO: <https://login.windows.net/CONTOSO.onmicrosoft.com>
-  - Optionally the field **AADTenantId** can be used to specify  the tenant, though if empty, the value from web.config will be used
+  - The field **AADTenantId** is ignored for `LCSHosted`-type environments.
+    - For `VHD`: set this to an AAD Tenant you have control over in Azure to allow creating and trusting AAD Apps for the tool and inter-AOS communication. If empty, the current value in `web.config` will be used.
+      > Make sure to provision the administrator user to the configured tenant (it will change the value found in Web.config). See [this documentation](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/access-instances#provisioning-the-administrator-user) for more information.
+  - The field **AzureStorageConnectionString** is ignored for `LCSHosted`-type environments.
+    - For `VHD`: set this to an Azure storage account's connection string (this is needed to let Scale Unit(s) download data packages from the Hub).
 - Under the section **ScaleUnitConfiguration** you need to record information for the URLs for the environment that take the role of hub and scale unit and specify  the second Azure application that secures the communication between the AOSes.
   - In the field **HubDomain** enter the FQDN of the hub environment in the format 'ContosoHub.cloudax.dynamics.com', not including protocol or trailing '/'.
-  - The field **HubIpAddress** should be left empty for the current release. It will be used for VPN based environments. 
-  - In the field ScaleUnitDomain enter the FQDN of the scale unit environment in the format  'ScaleUnit.cloudax.dynamics.com', not including protocol or trailing '/'.
+  - The field **HubIpAddress** is ignored for `LCSHosted`-type environments.
+    - For `VHD`: set this to the IP-address of the Hub environment.
+  - In the field **ScaleUnitDomain** enter the FQDN of the scale unit environment in the format  'ScaleUnit.cloudax.dynamics.com', not including protocol or trailing '/'.
   - In the field  **ScaleUnitName** you can leave value to the default value or change to a name of your choice. It has no influence on the functionality of the scale unit. In a scale unit management user experience the scale unit would be shown with this name.
-  - In field **AppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
-  - In field **AppSecret** enter the application secret of the second Azure application.
-
-- Under the section **Workloads** you need to specify the attributes that specify which workloads you will run in the scale unit. The template file has a definition for one MES and one WES workload that matches one production site and one warehouse in the demo data base. Workload definitions are composed of a unique Id, the name specifying the kind of workloads (must be one of the identifiers 'MES' or 'WES') and a number of parameters called *ConfiguredDynamicConstraintValue* that specify the responsibility context of workload.
-
-  Manufacturing execution workloads are always configured per site.
-  To create a manufacturing execution workload provide the following configuration elements:
-  - The field **WorkloadInstanceId** must carry a unique GUID for the workload.
-  - Set the field **Name** to the value *MES*.
-  - The enumeration **ConfiguredDynamicConstraintValues** needs to contain two attribute groups of type **ConfiguredDynamicConstraintValue**. 
-    - Specify in the first the field **DomainName** with value *LegalEntity* and the field **Value** with the value of the legal entity.
-    - In the second **ConfiguredDynamicConstraintValue** attribute group use **DomainName** with value *Site* and for the field **Value** use the Id of the production site.
-
-  Warehouse execution workloads are always configured per warehouse.
-  To create a warehouse execution workload provide the following configuration elements:
-  - The field **WorkloadInstanceId** must carry a unique GUID for the workload.
-  - Set the field **Name** to the value *WES*.
-  - The enumeration **ConfiguredDynamicConstraintValues** needs to contain three attribute groups of type **ConfiguredDynamicConstraintValue**.
-    - Specify in the first the field **DomainName** with value *LegalEntity* and the field **Value** with the value of the legal entity.
-    - In the second **ConfiguredDynamicConstraintValue** attribute group use **DomainName** with value *Site* and for the field **Value** use the Id of the warehouse site record in F&O.
-    - In the third **ConfiguredDynamicConstraintValue** attribute group use **DomainName** with value *Warehouse* and for the field **Value** use the Id of the warehouse record in F&O.
+  - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
+  - In field **InterAOSAppSecret** enter the application secret of the second Azure application.
 
 ## Running the tool
 
-Once you have created the configuration file you need to copy the tool into a directory both on the hub and the scale unit. Make sure your configuration is in the came directory like the CLI.exe
+Once you have created the configuration file you need to copy the tool and configuration file to both the hub and the scale unit. Make sure your configuration (`UserConfig.xml`) is in the same directory as `CLI.exe`.
 
-Use a Command Promt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tools provides a command interface where you select the different operation using the keyboard. You might need to start the tool again after each command.
+Use a Command Prompt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tool provides a command interface where you select the different operations using the keyboard. You might need to start the tool again after each command.
 
-:::image type="content" source="CLI1.png" alt-text="CLI command interface":::
-On the hub environment run the tool and run the following steps:
+![CLI command interface](https://user-images.githubusercontent.com/8451704/101080489-24ea1d80-35a9-11eb-81f3-00a461b781e2.png)
 
-If you find issues with using the tool that are not show self explanatory error messages, [please free to open an issue here](https://github.com/microsoft/SCMScaleUnitDevTools/issues).
+In case of an error, follow the guidance presented by the tool to solve the issue(s) and go once more through the steps in the section - all actions are idempotent, but still take time.
+
+> If you find issues with using the tool that are not showing self-explanatory error messages, [please feel free to open an issue here](https://github.com/microsoft/SCMScaleUnitDevTools/issues).
 
 You use the configuration tool in the following steps:
 
-### 1. Enable your future hub  and scale unit environments to take their roles
+### 1. Enabling the hub environment to support scale units
+
+On the hub environment run the tool and run the following steps:
 
 1. Select "1. Enable the scale unit feature"
 1. Select "1. Hub"
 1. Select "1. Stop services"
 
-    The command will stop the service and the run the following command automatically "2. Configure Hub",  "3. Run DB Sync", "4. Start services"
+    ![Command option for enabling an environment to act as a hub](https://user-images.githubusercontent.com/8451704/101080817-8ca06880-35a9-11eb-9f36-9aadf502d009.png)
+
+    The command will stop the service and the run the remaining commands to complete the action.
 
 If no error has occurred, this environment is now ready to be configured to take the role of a Supply Chain Management hub.
 
-In case of an error, please follow the presented guidance to solve the situation and go once more through this the configuration steps in this section. You may also start with the first steps that as failed from the list of commands.
+In case of an error, you may also start with the first step that failed from the list of steps.
+
+### 2. Enabling the scale unit environment
 
 On the scale unit environment run the tool and run the following steps:
 
@@ -137,33 +150,29 @@ On the scale unit environment run the tool and run the following steps:
 1. Select "2. Scale Unit"
 1. Select "1. Stop services"
 
-    The command will stop the service and the run the following command automatically "2. Configure Scale Unit",  "3. Run DB Sync", "4. Start services"
+    The command will stop the service and the run the remaining commands to complete the action.
 
-If no error has occurred, this environment is now ready to be configured to the role of a Supply Chain Management scale unit.
+If no error has occurred, this environment is now ready to be configured to take the role of a Supply Chain Management scale unit.
 
-In case of an error, please follow the presented guidance to solve the situation and go once more through this the configuration steps in this section.
+In case of an error, you may also start with the first step that failed from the list of steps.
 
-### 2. Configure the scale unit and prepare the communication between scale unit to the hub
+### 3. Connecting the scale unit to the hub
 
-On either the hub or the scale unit environment run the tool and run the following steps:
+On either the hub or the scale unit environment commence the following steps in the tool:
 
 1. Select "2. Configure scale unit"
 1. Select "1. Hub"
 
-If no error has occurred, your hub environment is now aware of the scale unit environment.
+If no error has occurred, your hub environment is now configured as the hub in your Scale Unit setup.
 
-In case of an error, please follow the presented guidance to solve the situation and go once more through this the configuration steps in this section.
-
-On either the hub or the scale unit environment run the tool and run the following steps:
+On either the hub or the scale unit environment run the tool with the following steps:
 
 1. Select "2. Configure scale unit"
 1. Select "2. Scale unit"
 
-If no error has occurred, your scale unit environment is now aware of the hub environment.
+If no error has occurred, your scale unit environment is now as the spoke in your Scale Unit setup.
 
-In case of an error, please follow the presented guidance to solve the situation and go once more through this the configuration steps in this section.
-
-### 3. Create workloads
+### 4. Creating workloads
 
 On either the hub or the scale unit environment you can create the workload information on the hub using the tool:
 
@@ -173,36 +182,26 @@ On either the hub or the scale unit environment you can create the workload info
 On either the hub or the scale unit environment you can create the workloads on the scale unit using the tool:
 
 1. Select "3. Install workloads on environment"
-1. Select "2. Scale unit "
+1. Select "2. Scale unit"
 
-If no error has occurred, your scale unit environment is now running the workloads and ownership of the respective processes has been transferred from the hub environment to the scale unit.
+If no error has occurred, your scale unit environment is now either initializing or already running the workloads and ownership of the respective business processes has been transferred from the hub environment to the scale unit.
 
-## Next steps
+### 5. Validating workload status
 
 You can check that the workloads are running correctly on both the hub and scale unit environment.
 
-On the hub or scale unit environment run the tool with the following commands to see that workload connection status on the hub:
+On the hub or scale unit environment run the tool with the following commands to see the workload status on the hub:
 
 1. Select "4. Show workloads installation status"
 1. Select "1. Hub"
-
-The command will return all running workloads with their status.
-
-```json
-SYS workload installation status: Running
-MES workload installation status: Running
-WES workload installation status: Running
-```
 
 On the hub or scale unit environment run the tool with the following commands to see that workload installation status on the scale unit:
 
 1. Select "4. Show workloads installation status"
 1. Select "1. Scale unit"
 
-```json
-SYS workload installation status: Running
-MES workload installation status: Running
-WES workload installation status: Running
-```
+The command will return all running workloads with their status.
 
-When all workloads are in running status bot on hub and scale unit, the deployment is completed and you can test the workload functionality in the actual the environments.
+![Workload status](https://user-images.githubusercontent.com/8451704/101081440-59120e00-35aa-11eb-92d9-360a3b81fd87.png)
+
+When all workloads are in "Running" status both on hub and scale unit, the deployment is completed, and you can test the workload functionality in the actual environments.
