@@ -112,6 +112,25 @@ You need to fill in the following pieces of information:
   - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
   - In field **InterAOSAppSecret** enter the application secret of the second Azure application.
 
+- Under the section **Workloads** you need to specify the attributes that specify which workloads you will run in the scale unit. The template file has a definition for one MES and one WES workload that matches one production site and one warehouse in the demo data base. Workload definitions are composed of a unique Id, the name specifying the kind of workloads (must be one of the identifiers 'MES' or 'WES') and a number of parameters called *ConfiguredDynamicConstraintValue* that specify the responsibility context of workload.
+
+  Manufacturing execution workloads are always configured per site.
+  To create a manufacturing execution workload provide the following configuration elements:
+  - The field **WorkloadInstanceId** must carry a unique GUID for the workload.
+  - Set the field **Name** to the value *MES*.
+  - The enumeration **ConfiguredDynamicConstraintValues** needs to contain two attribute groups of type **ConfiguredDynamicConstraintValue**. 
+    - Specify in the first the field **DomainName** with value *LegalEntity* and the field **Value** with the value of the legal entity.
+    - In the second **ConfiguredDynamicConstraintValue** attribute group use **DomainName** with value *Site* and for the field **Value** use the Id of the production site.
+
+  Warehouse execution workloads are always configured per warehouse.
+  To create a warehouse execution workload provide the following configuration elements:
+  - The field **WorkloadInstanceId** must carry a unique GUID for the workload.
+  - Set the field **Name** to the value *WES*.
+  - The enumeration **ConfiguredDynamicConstraintValues** needs to contain three attribute groups of type **ConfiguredDynamicConstraintValue**.
+    - Specify in the first the field **DomainName** with value *LegalEntity* and the field **Value** with the value of the legal entity.
+    - In the second **ConfiguredDynamicConstraintValue** attribute group use **DomainName** with value *Site* and for the field **Value** use the Id of the warehouse site.
+    - In the third **ConfiguredDynamicConstraintValue** attribute group use **DomainName** with value *Warehouse* and for the field **Value** use the Id of the warehouse.
+
 ## Running the tool
 
 Once you have created the configuration file you need to copy the tool and configuration file to both the hub and the scale unit. Make sure your configuration (`UserConfig.xml`) is in the same directory as `CLI.exe`.
