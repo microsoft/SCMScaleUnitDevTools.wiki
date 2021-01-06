@@ -4,6 +4,8 @@
 
 - [Introduction](#introduction)
 - [Prerequisites](#prerequisites)
+  * [Environments](#environments)
+  * [AAD Application Registrations](#aad-application-registrations)
 - [Accessing the scale unit deployment tool](#accessing-the-scale-unit-deployment-tool)
 - [Editing the configuration file for your hub and scale unit environments](#editing-the-configuration-file-for-your-hub-and-scale-unit-environments)
 - [Running the tool](#running-the-tool)
@@ -39,7 +41,18 @@ The tool is provided as a command line interface to initiate configuration activ
 
 ## Prerequisites
 
-Create two Applications in Azure Active Directory
+This section states which prerequisites must be fulfilled before using the tool.
+
+### Environments
+
+You will need two clean LCS cloud-hosted developer boxes or VHDs (PU16 or higher).
+
+One (the Hub) should be deployed with Demo Data, the other (Scale Unit) must be deployed with Empty DB. If the Scale Unit does not have an empty database, workload installation will fail by getting stuck during installation (see "Upload Sessions" Menu Item).
+
+### AAD Application Registrations
+
+Create two Applications in Azure Active Directory.
+
 The first one will control the access of the configuration tool to the development environments for hub and scale units. The second will provide the authorization for the data flow between hub and the scale unit.
 
 The following procedure shows one way to complete this task. For detailed information and alternatives, see the links after the procedure.
