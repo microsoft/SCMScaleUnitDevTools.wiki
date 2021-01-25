@@ -86,6 +86,8 @@ Use the option **New client secret** and create a key by entering a key descript
 Navigate to <https://github.com/microsoft/SCMScaleUnitDevTools> and download the latest release.
 Alternatively, you can clone the repository and build the release yourself.
 
+> Note that the release details can contain information about which application versions the tool works for, please check the release details before downloading to ensure that it works with your current versions.
+
 The tool comes with an example configuration file "UserConfig.sample.xml". You can take a copy of the file for editing and place a copy with name "UserConfig.xml" in the same directory as the tool CLI.exe. The configuration file contains a number of configuration sections where you among other need to specify App Id (from above) and information on your one-box environments for hub and scale unit.
 Once you have edited the configuration for your environment, you can use the tool with the same configuration both for Hub and scale unit environment. 
 
