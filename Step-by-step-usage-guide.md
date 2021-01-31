@@ -25,7 +25,7 @@ In cloud and edge development configuration one environment will the act as the 
 
 The tool has several functions:
 
-- Configure two one-box environments to take the role of a hub and a scale unit.
+- Configure up to two one-box environments to take the role of a hub and a scale unit.
 - Declare one of the two environments to become the hub.
 - Declare the other of the two environments to become the scale unit and used as a subordinate to a hub.
 - Assign the scale unit to the hub.
@@ -34,10 +34,9 @@ The tool has several functions:
 The tool is provided as a command line interface to initiate configuration activities. It expects a parameter file in XML format that you need to edit in the editor of your choice and provide parameter information for the following aspects of your development environments:
 
 - Configuration information of an AAD application needed for the configuration tool to control the hub and scale unit environments.
-- Information for a "logical environment" which essentially is the configuration of a hub with scale unit(s).
-- Information for the Hub environment, its AOS endpoint and a AOS Id for managing the configuration changes on the hub.
-- Information for the scale unit environment, its AOS endpoint and scale unit information.
-- Workload definitions
+- Information for the Hub environment for managing the configuration changes on the hub.
+- Information for the scale unit environment.
+- Workload definitions.
 
 ## Prerequisites
 
@@ -45,9 +44,11 @@ This section states which prerequisites must be fulfilled before using the tool.
 
 ### Environments
 
-You will need two clean LCS cloud-hosted developer boxes or VHDs (PU16 or higher).
+If you deploy the hub and the scale scale unit in separate developer boxes, then you will need two clean LCS cloud-hosted developer boxes or VHDs (PU16 or higher). Otherwise, you will only need one clean LCS cloud-hosted developer box or VHD (PU16 or higher).
 
 One (the Hub) should be deployed with Demo Data, the other (Scale Unit) must be deployed with Empty DB. If the Scale Unit does not have an empty database, workload installation will fail by getting stuck during installation (see "Upload Sessions" Menu Item).
+
+In case you use a single developer box to host both the hub and the scale unit environment, the OneBox environent should be deployed with Demo Data, then you need to manually restore the Empty DB. You can find the `.bak` file for the Empty DB under your Build drive (`E:\AppRing3\10.0.689.10004\retail\Services\AOSService\Data`) with the name `AxBootstrapDB_Empty.bak`.
 
 ### AAD Application Registrations
 
@@ -95,28 +96,38 @@ Start with the tool in a directory on the machine of hub environment using remot
 
 ## Editing the configuration file for your hub and scale unit environments
 
-Taking a copy of the configuration file "UserConfig.sample.xml" and save it in the same directory as the configuration tool CLI.exe. Open the created file for editing in your favorite XML or text editor.
+Taking a copy of the configuration file "UserConfig.sample.xml" and save it in the same directory as the configuration tool CLI.exe with the name "UserConfig.xml". Open the created file for editing in your favorite XML or text editor.
+
 You need to fill in the following pieces of information:
 
-- Under section **EnvironmentType** the type of the one-box environment needs to be set. For VHD-based environments use value `VHD`, and for LCS-hosted environments use value `LCSHosted`. *(The tool currently only supports matching environment types, i.e. both hub and scale unit(s) are `VHD` or `LCSHosted`)*.
-- Under section **AxDbName** the database name for the AX DB must be recorded. In the template file the value is prefilled with the default data base name 'AxDB'.
+- Set the value under section **UseSingleOneBox** to `true` if you want to use the same OneBox to host both the hub and the scale unit; otherwise leave the value to `false`.
+
 - Under  section **AADConfiguration**  you need to enter information that grants the configuration tool the access to the one-box environments.
   - In field **AppId** enter the application ID of the first Azure application for the tool.
   - In field **AppSecret** enter the application secret of the first Azure application for the tool.
+  - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
+  - In field **InterAOSAppSecret** enter the application secret of the second Azure application.
   - The field **Authority** need to carry the URL specifying the security authority for your tenant. It should be in the following format for a tenant called CONTOSO: <https://login.windows.net/CONTOSO.onmicrosoft.com>
   - The field **AADTenantId** is ignored for `LCSHosted`-type environments.
     - For `VHD`: set this to an AAD Tenant you have control over in Azure to allow creating and trusting AAD Apps for the tool and inter-AOS communication. If empty, the current value in `web.config` will be used.
       > Make sure to provision the administrator user to the configured tenant (it will change the value found in Web.config). See [this documentation](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/access-instances#provisioning-the-administrator-user) for more information.
-  - The field **AzureStorageConnectionString** is ignored for `LCSHosted`-type environments.
-    - For `VHD`: set this to an Azure storage account's connection string (this is needed to let Scale Unit(s) download data packages from the Hub).
-- Under the section **ScaleUnitConfiguration** you need to record information for the URLs for the environment that take the role of hub and scale unit and specify  the second Azure application that secures the communication between the AOSes.
-  - In the field **HubDomain** enter the FQDN of the hub environment in the format 'ContosoHub.cloudax.dynamics.com', not including protocol or trailing '/'.
-  - The field **HubIpAddress** is ignored for `LCSHosted`-type environments.
-    - For `VHD`: set this to the IP-address of the Hub environment.
-  - In the field **ScaleUnitDomain** enter the FQDN of the scale unit environment in the format  'ScaleUnit.cloudax.dynamics.com', not including protocol or trailing '/'.
-  - In the field  **ScaleUnitName** you can leave value to the default value or change to a name of your choice. It has no influence on the functionality of the scale unit. In a scale unit management user experience the scale unit would be shown with this name.
-  - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
-  - In field **InterAOSAppSecret** enter the application secret of the second Azure application.
+
+- Under the section **ScaleUnitConfiguration** you need to have a record of `ScaleUnitInstance` for each of the environments (one for the hub environment and one for the scale unit environment). Each `ScaleUnitInstance` record needs to have the following information defined:
+  - In the field **Domain** enter the FQDN of the environment in the format 'Contoso.cloudax.dynamics.com', not including protocol or trailing '/'.
+  
+  - The field **IpAddress** can be ignored except from the cases below
+    - For hub if the environment type is `VHD` you need to set the ip address of the hub environment.
+    - If the `UseSingleOneBox` has been set to `true` then local ip addresses of the form (`127.0.0.x`) should be defined on all the `ScaleUnitInstance` records.
+
+  - The field **AzureStorageConnectionString** is ignored for `LCSHosted`-type environments when the `UseSingleOneBox` has been set to false
+    - For `VHD`: set this to an Azure storage account's connection string (this is needed to let Scale Unit(s) download data packages from the Hub)
+    - In case the `UseSingleOneBox` setting is true, this field should be set on all scale unit `ScaleUnitInstance` records.
+
+  - The field **AxDbName** should be set to the name for the AX DB. In the template file the value is prefilled with the default data base name 'AxDB'.
+    > Note that when the `UseSingleOneBox` is set to true then this value should be different for each `ScaleUnitInstance`. For hub this should point to the DB with Demo Data and for the scale unit it should point to an Empty DB.
+
+  - The field **EnvironmentType** indicates the type of the one-box environment and needs to be set. For VHD-based environments use value `VHD`, and for LCS-hosted environments use value `LCSHosted`.
+    >*(The tool currently only supports matching environment types, i.e. both hub and scale unit(s) are `VHD` or `LCSHosted`)*.
 
 - Under the section **Workloads** you need to specify the attributes that specify which workloads you will run in the scale unit. The template file has a definition for one MES and one WES workload that matches one production site and one warehouse in the demo data base. Workload definitions are composed of a unique Id, the name specifying the kind of workloads (must be one of the identifiers 'MES' or 'WES') and a number of parameters called *ConfiguredDynamicConstraintValue* that specify the responsibility context of workload.
 
@@ -139,11 +150,11 @@ You need to fill in the following pieces of information:
 
 ## Running the tool
 
-Once you have created the configuration file you need to copy the tool and configuration file to both the hub and the scale unit. Make sure your configuration (`UserConfig.xml`) is in the same directory as `CLI.exe`.
+Once you have created the configuration file you need to copy the tool and configuration file to both the hub and the scale unit OneBox environments. Make sure your configuration (`UserConfig.xml`) is in the same directory as `CLI.exe`.
 
 Use a Command Prompt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tool provides a command interface where you select the different operations using the keyboard. You might need to start the tool again after each command.
 
-![CLI command interface](https://user-images.githubusercontent.com/8451704/101080489-24ea1d80-35a9-11eb-81f3-00a461b781e2.png)
+![CLI command interface](CLI1.png)
 
 In case of an error, follow the guidance presented by the tool to solve the issue(s) and go once more through the steps in the section - all actions are idempotent, but still take time.
 
@@ -151,15 +162,15 @@ In case of an error, follow the guidance presented by the tool to solve the issu
 
 You use the configuration tool in the following steps:
 
-### 1. Enabling the hub environment to support scale units
+### 1. Initialize the hybrid topology (hub)
 
-On the hub environment run the tool and run the following steps:
+On the hub OneBox environment run the tool and run the following steps:
 
-1. Select "1. Enable the scale unit feature"
-1. Select "1. Hub"
+1. Select "1. Initialize the hybrid topology"
+1. Select "1. Hub: hubName (@@)"
 1. Select "1. Stop services"
 
-    ![Command option for enabling an environment to act as a hub](https://user-images.githubusercontent.com/8451704/101080817-8ca06880-35a9-11eb-9f36-9aadf502d009.png)
+    ![Command option for initializing the hybrid topology as a Hub environment](InitializeHubOneBox.png)
 
     The command will stop the service and the run the remaining commands to complete the action.
 
@@ -167,12 +178,12 @@ If no error has occurred, this environment is now ready to be configured to take
 
 In case of an error, you may also start with the first step that failed from the list of steps.
 
-### 2. Enabling the scale unit environment
+### 2. Initialize the hybrid topology (scale unit)
 
 On the scale unit environment run the tool and run the following steps:
 
-1. Select "1. Enable the scale unit feature"
-1. Select "2. Scale Unit"
+1. Select "1. Initialize the hybrid topology"
+1. Select "2. Scale Unit: scaleUnitName (@A)"
 1. Select "1. Stop services"
 
     The command will stop the service and the run the remaining commands to complete the action.
@@ -185,29 +196,29 @@ In case of an error, you may also start with the first step that failed from the
 
 On either the hub or the scale unit environment commence the following steps in the tool:
 
-1. Select "2. Configure scale unit"
-1. Select "1. Hub"
+1. Select "2. Prepare environments for workload installation"
+1. Select "1. Hub: hubName (@@)"
 
 If no error has occurred, your hub environment is now configured as the hub in your Scale Unit setup.
 
 On either the hub or the scale unit environment run the tool with the following steps:
 
-1. Select "2. Configure scale unit"
-1. Select "2. Scale unit"
+1. Select "2. Prepare environments for workload installation"
+1. Select "2. Scale unit: scaleUnitName (@A)"
 
 If no error has occurred, your scale unit environment is now as the spoke in your Scale Unit setup.
 
-### 4. Creating workloads
+### 4. Installing the workloads
 
 On either the hub or the scale unit environment you can create the workload information on the hub using the tool:
 
-1. Select "3. Install workloads on environment"
-1. Select "1. Hub"
+1. Select "3. Install workloads"
+1. Select "1. Hub: hubName (@@)"
 
 On either the hub or the scale unit environment you can create the workloads on the scale unit using the tool:
 
-1. Select "3. Install workloads on environment"
-1. Select "2. Scale unit"
+1. Select "3. Install workloads"
+1. Select "2. Scale unit: scaleUnitName (@A)"
 
 If no error has occurred, your scale unit environment is now either initializing or already running the workloads and ownership of the respective business processes has been transferred from the hub environment to the scale unit.
 
@@ -218,15 +229,15 @@ You can check that the workloads are running correctly on both the hub and scale
 On the hub or scale unit environment run the tool with the following commands to see the workload status on the hub:
 
 1. Select "4. Show workloads installation status"
-1. Select "1. Hub"
+1. Select "1. Hub: HubName (@@)"
 
 On the hub or scale unit environment run the tool with the following commands to see that workload installation status on the scale unit:
 
 1. Select "4. Show workloads installation status"
-1. Select "1. Scale unit"
+1. Select "1. Scale unit: scaleUnitName(@A)"
 
 The command will return all running workloads with their status.
 
-![Workload status](https://user-images.githubusercontent.com/8451704/101081440-59120e00-35aa-11eb-92d9-360a3b81fd87.png)
+![Workload status](ShowWorkloadInstallationStatus.png)
 
 When all workloads are in "Running" status both on hub and scale unit, the deployment is completed, and you can test the workload functionality in the actual environments.
