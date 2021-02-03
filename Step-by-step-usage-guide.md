@@ -25,7 +25,7 @@ In cloud and edge development configuration one environment will the act as the 
 
 The tool has several functions:
 
-- Configure up to two one-box environments to take the role of a hub and a scale unit.
+- Configure up to two "Tier 1" one-box environments to take the role of a hub and a scale unit. The tool also supports to use a single "Tier 1" one-box to host both hub and scale unit environment.
 - Declare one of the two environments to become the hub.
 - Declare the other of the two environments to become the scale unit and used as a subordinate to a hub.
 - Assign the scale unit to the hub.
@@ -37,6 +37,13 @@ The tool is provided as a command line interface to initiate configuration activ
 - Information for the Hub environment for managing the configuration changes on the hub.
 - Information for the scale unit environment.
 - Workload definitions.
+
+## Limitations, good to know
+The following limitations apply to the preview of scale units and are good to know to plan for the best experience.
+
+- Once enabled the scale unit feature and deployed workloads cannot be removed. The removal of workloads and disassociation or repurposing of scale units will be added in an upcoming release of the preview. To prepare for reconfiguration we recommend to take a database snap shot before enabling scale units and deploying workloads such that it is easy to revert. When you revert the scale unit configuration using a database backup, you should also remove the content from the Azure Storage accounts that has been created by LCS when deploying the environments. The content in that storage account is used for the communication between hub and scale units and before reconfiguring this content from the previous configuration should be removed. 
+
+- There are a few limitation in application functionality that will be applied when using scale units. One of those is the use of manual number sequences. Please refer to [the documentation](https://docs.microsoft.com/en-us/dynamics365/supply-chain/cloud-edge/cloud-edge-landing-page) for more details.
 
 ## Prerequisites
 
