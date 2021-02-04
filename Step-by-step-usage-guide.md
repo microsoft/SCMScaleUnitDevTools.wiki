@@ -179,7 +179,7 @@ On the hub OneBox environment run the tool and run the following steps:
 
     ![Command option for initializing the hybrid topology as a Hub environment](InitializeHubOneBox.png)
 
-    The command will stop the service and the run the remaining commands to complete the action.
+    > Please note: This is a task sequence! You typically initiate the sequence with the first step ("Stop services") and then the follow up steps in the screen will run automatically.
 
 If no error has occurred, this environment is now ready to be configured to take the role of a Supply Chain Management hub.
 
