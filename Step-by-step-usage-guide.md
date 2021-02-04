@@ -57,6 +57,8 @@ One (the Hub) should be deployed with Demo Data, the other (Scale Unit) must be 
 
 In case you use a single developer box to host both the hub and the scale unit environment, the OneBox environent should be deployed with Demo Data, then you need to manually restore the Empty DB. You can find the `.bak` file for the Empty DB under your Build drive (`E:\AppRing3\10.0.689.10004\retail\Services\AOSService\Data`) with the name `AxBootstrapDB_Empty.bak`.
 
+>Please note: In order to use deploy the MES workload, you must enable the capability using the  Feature toggle "SysWorkloadTypeMES" on both environments. Please find information on [how to enable features here.](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview).
+
 ### AAD Application Registrations
 
 Create two Applications in Azure Active Directory.
