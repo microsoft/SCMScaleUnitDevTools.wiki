@@ -101,7 +101,7 @@ Alternatively, you can clone the repository and build the release yourself.
 The tool comes with an example configuration file "UserConfig.sample.xml". You can take a copy of the file for editing and place a copy with name "UserConfig.xml" in the same directory as the tool CLI.exe. The configuration file contains a number of configuration sections where you among other need to specify App Id (from above) and information on your one-box environments for hub and scale unit.
 Once you have edited the configuration for your environment, you can use the tool with the same configuration both for Hub and scale unit environment. 
 
-Start with the tool in a directory on the machine of hub environment using remote desktop access. Edit the configuration file (see below).
+Do the next steps for example with the tool in a directory on the machine of hub environment using remote desktop access. Edit the configuration file (see below).
 
 ## Editing the configuration file for your hub and scale unit environments
 
@@ -161,7 +161,7 @@ You need to fill in the following pieces of information:
 
 Once you have created the configuration file you need to copy the tool and configuration file to both the hub and the scale unit OneBox environments. Make sure your configuration (`UserConfig.xml`) is in the same directory as `CLI.exe`.
 
-Use a Command Prompt under administrative permissions navigate to the directory of the tool and start the tool CLI.exe. The tool provides a command interface where you select the different operations using the keyboard. You might need to start the tool again after each command.
+Use a Command Prompt **under administrative permissions** navigate to the directory of the tool and start the tool CLI.exe. The tool provides a command interface where you select the different operations using the keyboard. You might need to start the tool again after each command.
 
 ![CLI command interface](CLI1.png)
 
