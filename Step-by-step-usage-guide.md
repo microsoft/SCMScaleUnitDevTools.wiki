@@ -133,6 +133,7 @@ You need to fill in the following pieces of information:
   - The field **AzureStorageConnectionString** is ignored for `LCSHosted`-type environments when the `UseSingleOneBox` has been set to false
     - For `VHD`: set this to an Azure storage account's connection string (this is needed to let Scale Unit(s) download data packages from the Hub)
     - In case the `UseSingleOneBox` setting is true, this field should be set on all scale unit `ScaleUnitInstance` records.
+    > You can find instructions on how to create a compatible Azure storage account [here](https://github.com/microsoft/SCMScaleUnitDevTools/wiki/How-to-create-a-compatible-storage-account).
 
   - The field **AxDbName** should be set to the name for the AX DB. In the template file the value is prefilled with the default data base name 'AxDB'.
     > Note that when the `UseSingleOneBox` is set to true then this value should be different for each `ScaleUnitInstance`. For hub this should point to the DB with Demo Data and for the scale unit it should point to an Empty DB.
