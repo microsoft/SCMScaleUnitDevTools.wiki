@@ -123,10 +123,12 @@ You need to fill in the following pieces of information:
 
 - Under the section **ScaleUnitConfiguration** you need to have a record of `ScaleUnitInstance` for each of the environments (one for the hub environment and one for the scale unit environment). Each `ScaleUnitInstance` record needs to have the following information defined:
   - In the field **Domain** enter the FQDN of the environment in the format 'Contoso.cloudax.dynamics.com', not including protocol or trailing '/'.
+    > Note that all records need to have different domains. If `UseSingleOneBox` is set to `true` then hub can have the environment domain, in which case the scale unit records should take a different domain. As an example, if hub's domain is `hub.onebox.com` then the scale unit domain can be set to `scaleUnit.oneBox.com`. You will be able to access the scale unit rich client using the domain provided here.
   
   - The field **IpAddress** can be ignored except from the cases below
     - For hub if the environment type is `VHD` you need to set the ip address of the hub environment.
     - If the `UseSingleOneBox` has been set to `true` then local ip addresses of the form (`127.0.0.x`) should be defined on all the `ScaleUnitInstance` records.
+      > Note that different ip addresses should be used for each record. For example if hub is set to `127.0.0.10` then the scale unit could be `127.0.0.11`
 
   - The field **AzureStorageConnectionString** is ignored for `LCSHosted`-type environments when the `UseSingleOneBox` has been set to false
     - For `VHD`: set this to an Azure storage account's connection string (this is needed to let Scale Unit(s) download data packages from the Hub)
