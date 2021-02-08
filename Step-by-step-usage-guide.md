@@ -130,7 +130,7 @@ You need to fill in the following pieces of information:
     - If the `UseSingleOneBox` has been set to `true` then local ip addresses of the form (`127.0.0.x`) should be defined on all the `ScaleUnitInstance` records.
       > Note that different ip addresses should be used for each record. For example if hub is set to `127.0.0.10` then the scale unit could be `127.0.0.11`
 
-  - The field **AzureStorageConnectionString** is ignored for `LCSHosted`-type environments when the `UseSingleOneBox` has been set to false
+  - The field **AzureStorageConnectionString** is used for VHD based one-box environments and for `LCSHosted` environments when the `UseSingleOneBox` has been set to true.
     - For `VHD`: set this to an Azure storage account's connection string (this is needed to let Scale Unit(s) download data packages from the Hub)
     - In case the `UseSingleOneBox` setting is true, this field should be set on all scale unit `ScaleUnitInstance` records.
     > You can find instructions on how to create a compatible Azure storage account [here](https://github.com/microsoft/SCMScaleUnitDevTools/wiki/How-to-create-a-compatible-storage-account).
