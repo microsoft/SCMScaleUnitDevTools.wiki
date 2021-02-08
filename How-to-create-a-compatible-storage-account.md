@@ -1,4 +1,6 @@
 # How to create a compatible Azure storage account
+You need to create an Azure storage account if you like to use a single LCS deployed one-box in the cloud for both environments, hub and scale unit.
+In the configuration file for the deployment tool, use the field _AzureStorageConnectionString_ to specify the connection string pointing to this storage account for both hub and scale unit.
 
 ## Create a new storage account
 1. Navigate to an existing resource group or create a new one.
