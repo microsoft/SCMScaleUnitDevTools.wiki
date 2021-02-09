@@ -12,7 +12,7 @@ After running step “Initialize the hybrid topology” and before running the s
 1. Export the certificate
 1. Import the certificate again on the same machine but into the "Trusted Root Certification Authorities"
 
-**Here is the step by step sequence in detail:
+**Here is the step by step sequence in detail:**
 
 1. Identify the certificate in the IIS Manager on the server. Expand the IIS server node on the Connections panel, and then expand the Sites folder. Right click on the 'AOSService' node and select the "Edit Bindings ..." option. A list of bindings shows in a dialog "Site Bindings". Select the binding from the list (there should be only one) and click Edit to identify the certificate name in the field "SSL certificate".
 1. Run the certlm.msc utility and locate the AX certificate under Personal > Certificates. Identify the certificate with the identified name. Double click on the certificate. If the certificate information indicated that it is not trusted trusted (in text and by the red cross in the icon), then the certificate must be added to the trusted certificates.
