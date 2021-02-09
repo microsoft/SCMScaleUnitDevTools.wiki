@@ -1,0 +1,23 @@
+# Symptoms of error situations and solutions
+
+##  "Waiting for the SYS workload initial sync to complete ... This is taking a long time. Then error (Authentication failure)
+If you have tried with a previous version to deploy workloads the installation of the certificates for the IIS service might not have succeeded.
+
+After running step “Initialize the hybrid topology” and before running the step “Configure the environments” , the certificate must be manually installed into the trusted root store of the respective machine.
+
+**The steps are the following in brief:**
+
+1. 1. Open the IIS configuration and identify the certificate name that has been assigned to IIS
+1. Identify the same certificate in the machines certificate store
+1. Export the certificate
+1. Import the certificate again on the same machine but into the "Trusted Root Certification Authorities"
+
+****Here is the step by step sequence in detail:
+
+1. Identify the certificate in the IIS Manager on the server. Expand the IIS server node on the Connections panel, and then expand the Sites folder. Right click on the 'AOSService' node and select the "Edit Bindings ..." option. A list of bindings shows in a dialog "Site Bindings". Select the binding from the list (there should be only one) and click Edit to identify the certificate name in the field "SSL certificate".
+1. Run the certlm.msc utility and locate the AX certificate under Personal > Certificates. Identify the certificate with the identified name. Double click on the certificate. If the certificate information indicated that it is not trusted trusted (in text and by the red cross in the icon), then the certificate must be added to the trusted certificates.
+Right click on the certificate click on the All tasks option, and select "Export...".
+In the wizard that opens click Next until you are asked to provide a name for the exported certificate. Provide a file name, and then click next and finish.
+1. Locate the exported certificate and double click it. In the dialog that opens click the Install certificate button. Select Local machine and click Next. Then select the "Place all certificates in the following store" option and select the "Trusted Root Certification Authorities" Click Next and then Finish.
+
+   
