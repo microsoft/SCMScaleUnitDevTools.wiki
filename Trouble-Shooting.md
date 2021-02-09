@@ -20,4 +20,5 @@ Right click on the certificate click on the All tasks option, and select "Export
 In the wizard that opens click Next until you are asked to provide a name for the exported certificate. Provide a file name, and then click next and finish.
 1. Locate the exported certificate and double click it. In the dialog that opens click the Install certificate button. Select Local machine and click Next. Then select the "Place all certificates in the following store" option and select the "Trusted Root Certification Authorities" Click Next and then Finish.
 
-   
+## Install workloads on hub failed. Unhandled exception 500.  "An exception occured when invoking the operation - Cannot create a record in Azure Active Directory applications (SysAADClientTable). Name: ScaleUnits, Admin. The record already exists."
+
