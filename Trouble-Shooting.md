@@ -1,6 +1,6 @@
 # Symptoms of error situations and solutions
 
-##  "Waiting for the SYS workload initial sync to complete ... This is taking a long time. Then error (Authentication failure)
+##  "Waiting for the SYS workload initial sync to complete ... This is taking a long time. Then error (Authentication failure)"
 If you have tried with a previous version to deploy workloads the installation of the certificates for the IIS service might not have succeeded.
 
 After running step “Initialize the hybrid topology” and before running the step “Configure the environments” , the certificate must be manually installed into the trusted root store of the respective machine.
