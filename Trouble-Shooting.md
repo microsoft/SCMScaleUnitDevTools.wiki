@@ -1,5 +1,13 @@
 # Symptoms of error situations and solutions
 
+## Known limitation: Support for custom fields that have been added via UI (no AOT elements) 
+Custom fields refer to fields created through personalization using [this feature](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/user-defined-fields). Custom field support for the hybrid topology was not present in SCM build 10.0.17. Support will be added in build 10.0.18. 
+
+Workaround in SCM build 10.0.17: 
+1. Query the table: METADATAEXTENSIONTABLE. Work with Microsoft for getting the list. 
+Custom fields will be observable in the hub because of the backup restore.  
+1. Go to the same form on the scale unit environment and create the custom fields manually with the same name. (without the _Custom suffix – that is added automatically) 
+
 ##  "Waiting for the SYS workload initial sync to complete ... This is taking a long time. Then error (Authentication failure)"
 If you have tried with a previous version to deploy workloads the installation of the certificates for the IIS service might not have succeeded.
 
