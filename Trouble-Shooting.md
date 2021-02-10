@@ -1,4 +1,4 @@
-# Symptoms of error situations and solutions
+# Known issues, error symptoms and solutions
 
 ## Known limitation: Support for custom fields that have been added via UI (no AOT elements) 
 Custom fields refer to fields created through personalization using [this feature](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/user-defined-fields). Custom field support for the hybrid topology was included in SCM build 10.0.17. Support will be added in build 10.0.18. 
