@@ -15,6 +15,13 @@ Workaround in SCM build 10.0.17:
 Export all security configuration from the UI on the hub environment and import on the scale unit.  
 Note: Only roles necessary for executing tasks in the scale unit are expected to be synchronized from the hub to the scale unit.  
 
+Use the environment URL on the hub in the following pattern: (environment URL)/?cmp=DAT&mi=SysSecConfiguration 
+
+![SecurityFix1](https://user-images.githubusercontent.com/8451704/107478359-a053e680-6b79-11eb-9976-65edc5c5266d.png)
+
+![SecurityFix2](https://user-images.githubusercontent.com/8451704/107478417-b8c40100-6b79-11eb-88e6-0578cbfc68c5.png)
+
+
 ## Error symptom: "Waiting for the SYS workload initial sync to complete ... This is taking a long time. Then error (Authentication failure)"
 If you have tried with a previous version to deploy workloads the installation of the certificates for the IIS service might not have succeeded.
 
