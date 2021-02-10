@@ -15,7 +15,7 @@ Workaround in SCM build 10.0.17:
 Export all security configuration from the UI on the hub environment and import on the scale unit.  
 Note: Only roles necessary for executing tasks in the scale unit are expected to be synchronized from the hub to the scale unit.  
 
-##  Error symptom: "Waiting for the SYS workload initial sync to complete ... This is taking a long time. Then error (Authentication failure)"
+## Error symptom: "Waiting for the SYS workload initial sync to complete ... This is taking a long time. Then error (Authentication failure)"
 If you have tried with a previous version to deploy workloads the installation of the certificates for the IIS service might not have succeeded.
 
 After running step “Initialize the hybrid topology” and before running the step “Configure the environments” , the certificate must be manually installed into the trusted root store of the respective machine.
@@ -35,5 +35,5 @@ Right click on the certificate click on the All tasks option, and select "Export
 In the wizard that opens click Next until you are asked to provide a name for the exported certificate. Provide a file name, and then click next and finish.
 1. Locate the exported certificate and double click it. In the dialog that opens click the Install certificate button. Select Local machine and click Next. Then select the "Place all certificates in the following store" option and select the "Trusted Root Certification Authorities" Click Next and then Finish.
 
-## Install workloads on hub failed. Unhandled exception 500.  "An exception occured when invoking the operation - Cannot create a record in Azure Active Directory applications (SysAADClientTable). Name: ScaleUnits, Admin. The record already exists."
+## Error symptom: Installing workloads on hub failed. Unhandled exception 500. "An exception occured when invoking the operation - Cannot create a record in Azure Active Directory applications (SysAADClientTable). Name: ScaleUnits, Admin. The record already exists."
 
