@@ -43,4 +43,7 @@ In the wizard that opens click Next until you are asked to provide a name for th
 1. Locate the exported certificate and double click it. In the dialog that opens click the Install certificate button. Select Local machine and click Next. Then select the "Place all certificates in the following store" option and select the "Trusted Root Certification Authorities" Click Next and then Finish.
 
 ## Error symptom: Installing workloads on hub failed. Unhandled exception 500. "An exception occured when invoking the operation - Cannot create a record in Azure Active Directory applications (SysAADClientTable). Name: ScaleUnits, Admin. The record already exists."
-
+This typically indicates that the entry you have made for the Active directory applications in the configuration file UserConfig.xml is not correct. Please make sure you have entered the correct Application Id and a certificate secret of into the InterAOSAppId configuration settings in the file.
+The certificate must be valid.
+Open your F&O environment and  navigate to the page with your environment URL https://YOUR_HUB_ENVIRONMENT_URL/?cmp=DAT&mi=SysAADClientTable.
+If you do not see an entry for the application ID for the application of your InterAOSAppID, you can enter a respective record with that.
