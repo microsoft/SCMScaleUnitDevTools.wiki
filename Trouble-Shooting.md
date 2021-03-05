@@ -47,3 +47,23 @@ This typically indicates that the entry you have made for the Active directory a
 The certificate must be valid.
 Open your F&O environment and  navigate to the page with your environment URL https://YOUR_HUB_ENVIRONMENT_URL/?cmp=DAT&mi=SysAADClientTable.
 If you do not see an entry for the application ID for the application of your InterAOSAppID, you can enter a respective record with that.
+
+## Error symptom "The SSL connection could not be established, see inner exception", with the inner exception looking like "The remote certificate is invalid according to the validation procedure."
+This might happen if the client (the machine that is running this application) doesn't have the server's (either of the machine you're setting up as Hub or Spoke) public certificate installed. To mitigate, you need to export the _public key_ certificate from your server and install it in the **"Trusted Root Certification Authorities"**.
+
+1. On your server (hub or spoke), open **Run** and type in `mmc.exe` to open the **"Microsoft Management Console"**, and add the **"Certificates"** snap-in (which will manage certificates for a **"Computer account"**)
+![image](https://user-images.githubusercontent.com/7556912/110110728-edf9f280-7db7-11eb-8854-7737a1e0860e.png)
+1. Under **"Personal\Certificates"**, select your server's developments certificate, right click and export
+![image](https://user-images.githubusercontent.com/7556912/110110969-416c4080-7db8-11eb-8d7d-803a4edfdc0f.png)
+1. Export it without the private key, in a `.CER` format
+
+![image](https://user-images.githubusercontent.com/7556912/110111201-a162e700-7db8-11eb-98b5-e3acd950b0b4.png)
+![image](https://user-images.githubusercontent.com/7556912/110111238-b0499980-7db8-11eb-8db1-d6e6c0fcd581.png)
+
+4. Copy the resulting file into your client machine and install it under **"Local Machine"**. Select **"Place all certificates in the following store"** and choose **"Trusted Root Certification Authorities"**
+
+![image](https://user-images.githubusercontent.com/7556912/110111732-73ca6d80-7db9-11eb-8d3a-f820647d12dd.png)
+![image](https://user-images.githubusercontent.com/7556912/110111934-bee48080-7db9-11eb-8272-e53e8bcadfb8.png)
+
+Once you have the public key certificate installed on your client, you should not get the exception any more.
+
