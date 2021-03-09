@@ -117,9 +117,6 @@ You need to fill in the following pieces of information:
   - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
   - In field **InterAOSAppSecret** enter the application secret of the second Azure application.
   - The field **Authority** need to carry the URL specifying the security authority for your tenant. It should be in the following format for a tenant called CONTOSO: <https://login.windows.net/CONTOSO.onmicrosoft.com>
-  - The field **AADTenantId** is ignored for `LCSHosted`-type environments.
-    - For `VHD`: set this to an AAD Tenant you have control over in Azure to allow creating and trusting AAD Apps for the tool and inter-AOS communication. If empty, the current value in `web.config` will be used.
-      > Make sure to provision the administrator user to the configured tenant (it will change the value found in Web.config). See [this documentation](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/dev-itpro/dev-tools/access-instances#provisioning-the-administrator-user) for more information.
 
 - Under the section **ScaleUnitConfiguration** you need to have a record of `ScaleUnitInstance` for each of the environments (one for the hub environment and one for the scale unit environment). Each `ScaleUnitInstance` record needs to have the following information defined:
   - In the field **Domain** enter the FQDN of the environment in the format 'Contoso.cloudax.dynamics.com', not including protocol or trailing '/'.
