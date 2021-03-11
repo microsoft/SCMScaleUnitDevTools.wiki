@@ -55,15 +55,15 @@ If you deploy the hub and the scale scale unit in separate developer boxes, then
 
 One (the Hub) should be deployed with Demo Data, the other (Scale Unit) must be deployed with Empty DB. If the Scale Unit does not have an empty database, workload installation will fail by getting stuck during installation (see "Upload Sessions" Menu Item).
 
-In case you use a single developer box to host both the hub and the scale unit environment, the OneBox environent should be deployed with Demo Data, then you need to manually restore the Empty DB. You can find the `.bak` file for the Empty DB under your Build drive (`E:\AppRing3\10.0.689.10004\retail\Services\AOSService\Data`) with the name `AxBootstrapDB_Empty.bak`.
+In case you use a single developer box to host both the hub and the scale unit environment, the OneBox environment should be deployed with Demo Data, then you need to manually restore the Empty DB. You can find the `.bak` file for the Empty DB under your Build drive (`E:\AppRing3\10.0.689.10004\retail\Services\AOSService\Data`) with the name `AxBootstrapDB_Empty.bak`.
 
 >Please note: Starting with tool version V2.2.0 the feature toggle "SysWorkloadTypeMES" will automatically be enable on both environments. This is relevant for 10.0.17 and later application versions until MES workloads will be generally available. Please find information on [features toggles here.](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview). 
 
 ### AAD Application Registrations
 
-Create two Applications in Azure Active Directory.
+Create at least two Applications in Azure Active Directory.
 
-The first one will control the access of the configuration tool to the development environments for hub and scale units. The second will provide the authorization for the data flow between hub and the scale unit.
+The first will provide the authorization for the data flow between hub and the scale unit (**InterAOSAADConfiguration**). The other ones will control the access of the configuration tool to the development environments. You can use the same one here for multiple scale unit instances. However, in some cases, such as if one of your scale units is `LBD` environment, you need to use different app for authorization (ADFS).
 
 The following procedure shows one way to complete this task. For detailed information and alternatives, see the links after the procedure.
 
@@ -111,11 +111,9 @@ You need to fill in the following pieces of information:
 
 - Set the value under section **UseSingleOneBox** to `true` if you want to use the same OneBox to host both the hub and the scale unit; otherwise leave the value to `false`.
 
-- Under  section **AADConfiguration**  you need to enter information that grants the configuration tool the access to the one-box environments.
-  - In field **AppId** enter the application ID of the first Azure application for the tool.
-  - In field **AppSecret** enter the application secret of the first Azure application for the tool.
-  - In field **InterAOSAppId** enter the application ID of the second Azure application that authorizes data flow between hub and scale unit.
-  - In field **InterAOSAppSecret** enter the application secret of the second Azure application.
+- Under  section **InterAOSAADConfiguration**  you need to enter information that enables communication between Hub and Scale units.
+  - In field **AppId** enter the application ID of the Azure application that authorizes data flow between hub and scale unit.
+  - In field **AppSecret** enter the application secret of the Azure application that authorizes data flow between hub and scale unit.
   - The field **Authority** need to carry the URL specifying the security authority for your tenant. It should be in the following format for a tenant called CONTOSO: <https://login.windows.net/CONTOSO.onmicrosoft.com>
 
 - Under the section **ScaleUnitConfiguration** you need to have a record of `ScaleUnitInstance` for each of the environments (one for the hub environment and one for the scale unit environment). Each `ScaleUnitInstance` record needs to have the following information defined:
@@ -135,8 +133,12 @@ You need to fill in the following pieces of information:
   - The field **AxDbName** should be set to the name for the AX DB. In the template file the value is prefilled with the default data base name 'AxDB'.
     > Note that when the `UseSingleOneBox` is set to true then this value should be different for each `ScaleUnitInstance`. For hub this should point to the DB with Demo Data and for the scale unit it should point to an Empty DB.
 
-  - The field **EnvironmentType** indicates the type of the one-box environment and needs to be set. For VHD-based environments use value `VHD`, and for LCS-hosted environments use value `LCSHosted`.
-    >*(The tool currently only supports matching environment types, i.e. both hub and scale unit(s) are `VHD` or `LCSHosted`)*.
+  - The field **EnvironmentType** indicates the type of the one-box environment and needs to be set. For VHD-based environments use value `VHD`, for LCS-hosted environments use value `LCSHosted`, and for LBD environments use value `LBD`.
+	
+  - The field **AuthConfiguration** contains information that grants the configuration tool the access to this scale unit instance. The same information can be used for multiple scale unit instances if they belong to the same tenant.
+	- In field **AppId** enter the application ID of the Azure application that grants the configuration tool the access to this scale unit instance.
+	- In field **AppSecret** enter the application secret of the Azure application that grants the configuration tool the access to this scale unit instance.
+	- The field **Authority** need to carry the URL specifying the security authority for your tenant. It should be in the following format for a tenant called CONTOSO: <https://login.windows.net/CONTOSO.onmicrosoft.com>
 
 - Under the section **Workloads** you need to specify the attributes that specify which workloads you will run in the scale unit. The template file has a definition for one MES and one WES workload that matches one production site and one warehouse in the demo data base. Workload definitions are composed of a unique Id, the name specifying the kind of workloads (must be one of the identifiers 'MES' or 'WES') and a number of parameters called *ConfiguredDynamicConstraintValue* that specify the responsibility context of workload.
 
