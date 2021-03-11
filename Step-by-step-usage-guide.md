@@ -51,7 +51,7 @@ This section states which prerequisites must be fulfilled before using the tool.
 
 ### Environments
 
-If you deploy the hub and the scale scale unit in separate developer boxes, then you will need two clean LCS cloud-hosted developer boxes or VHDs (PU16 or higher). Otherwise, you will only need one clean LCS cloud-hosted developer box or VHD (PU16 or higher).
+If you deploy the hub and the scale scale unit in separate developer boxes, then you will need two clean LCS cloud-hosted developer boxes or VHDs (10.0.16 or higher). Otherwise, you will only need one clean LCS cloud-hosted developer box or VHD (10.0.16 or higher).
 
 One (the Hub) should be deployed with Demo Data, the other (Scale Unit) must be deployed with Empty DB. If the Scale Unit does not have an empty database, workload installation will fail by getting stuck during installation (see "Upload Sessions" Menu Item).
 
@@ -90,6 +90,40 @@ Use the option **New client secret** and create a key by entering a key descript
 * For each of your application take a copy of both the secret the value and the ID and store it securely. You can only access the secret at the time when creating the key.
 
 ![Add new client secret](https://user-images.githubusercontent.com/8451704/101080428-126fe400-35a9-11eb-9385-e2cd699a9bcd.png)
+
+### ADFS Application Registrations
+
+Open the AD FS management console and under application groups open up the existing application group:
+
+![ADFSMgmt](https://user-images.githubusercontent.com/7562660/110812789-31f16980-8288-11eb-8a4c-4b8e8ee1192c.png)
+
+Create a new Server application and ensure you take note of the client identifier.
+
+Additionally you need to setup the redirect URI for this application. If your environment url is ax.contoso.com the entries you would create are:
+* https://ax.contoso.com/
+* https://ax.contoso.com/namespaces/AXSF/
+
+![ADFSUri](https://user-images.githubusercontent.com/7562660/110813529-dbd0f600-8288-11eb-89c4-f9670b7daa0b.png)
+
+When configuring Application Credentials choose generate a shared secret and ensure you save it as it will only be available at this point.
+
+![ADFSSecret](https://user-images.githubusercontent.com/7562660/110813835-281c3600-8289-11eb-8aa0-5f2097fe95d6.png)
+
+Once the server application has been created you need to add it to the Web API. Under the Web API section select the application called Microsoft Dynamics 365 for Operation On-premises - Web API
+
+![ADFSWebAPI](https://user-images.githubusercontent.com/7562660/110815214-8ac20180-828a-11eb-983a-8d87e126d1c7.png)
+
+Navigate to the client Permissions tab and click on Add...
+
+![ADFSClientPerms](https://user-images.githubusercontent.com/7562660/110815473-c361db00-828a-11eb-962d-905c3179cfe6.png)
+
+Find the client application you previously created and click on Add.
+
+![ADFSAdd](https://user-images.githubusercontent.com/7562660/110815753-02902c00-828b-11eb-9391-18f51423b04f.png)
+
+The default scope of openid is the only one required.
+
+Then click Ok and then Ok again.
 
 ## Accessing the scale unit deployment tool
 
