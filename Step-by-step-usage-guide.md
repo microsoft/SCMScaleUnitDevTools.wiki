@@ -6,6 +6,7 @@
 - [Prerequisites](#prerequisites)
   * [Environments](#environments)
   * [AAD Application Registrations](#aad-application-registrations)
+  * [ADFS Application Registrations](#adfs-application-registrations)
 - [Accessing the scale unit deployment tool](#accessing-the-scale-unit-deployment-tool)
 - [Editing the configuration file for your hub and scale unit environments](#editing-the-configuration-file-for-your-hub-and-scale-unit-environments)
 - [Running the tool](#running-the-tool)
