@@ -1,5 +1,13 @@
 # Known issues, error symptoms and solutions
 
+**Table of Contents**
+- [Known limitation: Support for custom fields that have been added via UI (no AOT elements)](#known-limitation-support-for-custom-fields-that-have-been-added-via-ui-no-aot-elements)
+- [Known limitation: Missing support for custom security artifacts that have been added via UI (no AOT elements)](#known-limitation-missing-support-for-custom-security-artifacts-that-have-been-added-via-ui-no-aot-elements)
+- [Error symptom: "Waiting for the SYS workload initial sync to complete ... This is taking a long time. Then error (Authentication failure)"](#error-symptom-waiting-for-the-sys-workload-initial-sync-to-complete--this-is-taking-a-long-time-then-error-authentication-failure)
+- [Error symptom: Installing workloads on hub failed. Unhandled exception 500. "An exception occured when invoking the operation - Cannot create a record in Azure Active Directory applications (SysAADClientTable). Name: ScaleUnits, Admin. The record already exists."](#error-symptom-installing-workloads-on-hub-failed-unhandled-exception-500-an-exception-occured-when-invoking-the-operation---cannot-create-a-record-in-azure-active-directory-applications-sysaadclienttable-name-scaleunits-admin-the-record-already-exists)
+- [Error symptom "The SSL connection could not be established, see inner exception", with the inner exception looking like "The remote certificate is invalid according to the validation procedure."](#error-symptom-the-ssl-connection-could-not-be-established-see-inner-exception-with-the-inner-exception-looking-like-the-remote-certificate-is-invalid-according-to-the-validation-procedure)
+- [Known issue: Upload sessions fail in LCS Cloud-hosted dev boxes for `EcoResProductDimensionGroup`](#known-issue-upload-sessions-fail-in-lcs-cloud-hosted-dev-boxes-for-ecoresproductdimensiongroup)
+
 ## Known limitation: Support for custom fields that have been added via UI (no AOT elements) 
 Custom fields refer to fields created through personalization using [this feature](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/user-defined-fields). Custom field support for the hybrid topology was included in SCM build 10.0.17. Support will be added in build 10.0.18. 
 
@@ -67,3 +75,11 @@ This might happen if the client (the machine that is running this application) d
 
 Once you have the public key certificate installed on your client, you should not get the exception any more.
 
+
+## Known issue: Upload sessions fail in LCS Cloud-hosted dev boxes for `EcoResProductDimensionGroup`
+
+For some reason, Retail (Commerce) data is seeded in empty-DB cloud-hosted developer machines in LCS, this causes data sync errors during data upload in SCM Scale Units.
+
+To mitigate the issue, check if the row in `EcoResProductDimensionGroup` is 'Retail Kit' and if so truncate the table before Resetting the failed upload sessions.
+
+We're investigating this issue internally and will try to stop cloud-hosted developer machines from seeding Retail data.
