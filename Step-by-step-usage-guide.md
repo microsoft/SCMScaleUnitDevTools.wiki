@@ -1,20 +1,21 @@
-# One-box deployment guide for scale unit and workloads
+# Deployment guide for scale unit and workloads
 
 ## Table of Contents
 
-- [Introduction](#introduction)
-- [Prerequisites](#prerequisites)
-  * [Environments](#environments)
-  * [AAD Application Registrations](#aad-application-registrations)
-  * [ADFS Application Registrations](#adfs-application-registrations)
-- [Accessing the scale unit deployment tool](#accessing-the-scale-unit-deployment-tool)
-- [Editing the configuration file for your hub and scale unit environments](#editing-the-configuration-file-for-your-hub-and-scale-unit-environments)
-- [Running the tool](#running-the-tool)
-  * [1. Enabling the hub environment to support scale units](#1-enabling-the-hub-environment-to-support-scale-units)
-  * [2. Enabling the scale unit environment](#2-enabling-the-scale-unit-environment)
-  * [3. Connecting the scale unit to the hub](#3-connecting-the-scale-unit-to-the-hub)
-  * [4. Creating workloads](#4-creating-workloads)
-  * [5. Validating workload status](#5-validating-workload-status)
+  * [Introduction](#introduction)
+  * [Limitations, good to know](#limitations--good-to-know)
+  * [Prerequisites](#prerequisites)
+    + [Environments](#environments)
+    + [AAD Application Registrations](#aad-application-registrations)
+    + [ADFS Application Registrations](#adfs-application-registrations)
+  * [Accessing the scale unit deployment tool](#accessing-the-scale-unit-deployment-tool)
+  * [Editing the configuration file for your hub and scale unit environments](#editing-the-configuration-file-for-your-hub-and-scale-unit-environments)
+  * [Running the tool](#running-the-tool)
+    + [1. Initialize the hybrid topology (hub)](#1-initialize-the-hybrid-topology--hub-)
+    + [2. Initialize the hybrid topology (scale unit)](#2-initialize-the-hybrid-topology--scale-unit-)
+    + [3. Connecting the scale unit to the hub](#3-connecting-the-scale-unit-to-the-hub)
+    + [4. Installing the workloads](#4-installing-the-workloads)
+    + [5. Validating workload status](#5-validating-workload-status)
 
 ## Introduction
 
