@@ -146,6 +146,9 @@ Taking a copy of the configuration file "UserConfig.sample.xml" and save it in t
 You need to fill in the following pieces of information:
 
 - Set the value under section **UseSingleOneBox** to `true` if you want to use the same OneBox to host both the hub and the scale unit; otherwise leave the value to `false`.
+  - This will create two IIS sites, one for the hub and one for the scale unit. They will both point to the same `PackagesLocalDirectory` folder and share code.
+    - On code changes, manually restart the scale unit batch service and IIS site; it will not be done automatically by the Visual Studio extensions.
+    - If any tables/entities/queries/views are updated, make sure to also run DbSync against the scale unit DB; it cannot be done from Visual Studio.
 
 - Under  section **InterAOSAADConfiguration**  you need to enter information that enables communication between Hub and Scale units.
   - In field **AppId** enter the application ID of the Azure application that authorizes data flow between hub and scale unit.
