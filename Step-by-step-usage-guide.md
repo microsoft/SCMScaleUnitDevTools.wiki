@@ -16,6 +16,17 @@
     + [3. Connecting the scale unit to the hub](#3-connecting-the-scale-unit-to-the-hub)
     + [4. Installing the workloads](#4-installing-the-workloads)
     + [5. Validating workload status](#5-validating-workload-status)
+  * [Workload management](#workload-management)
+    + [1. Workload movement](#1-workload-movement)
+    + [2. Validating workload movement status](#2-validating-workload-movement-status)
+    + [3. Draining/starting the workload data pipelines](#3-draining-starting-the-workload-data-pipelines)
+    + [4. Upgrading workloads definition](#4-upgrading-workloads-definition)
+    + [5. Delete workloads](#5-delete-workloads)
+  * [Additional functionality](#additional-functionality)
+    + [1. Cleaning the storage accounts](#1-cleaning-the-storage-accounts)
+    + [2. Syncing a database](#2-syncing-a-database)
+  * [Re-enabling the spoke environment](#reenabling-the-spoke-environment)
+  * [Resetting the hub and spoke environment](#resetting-the-hub-and-spoke-environment)
 
 ## Introduction
 
@@ -262,32 +273,149 @@ If no error has occurred, your scale unit environment is now as the spoke in you
 
 On either the hub or the scale unit environment you can create the workload information on the hub using the tool:
 
-1. Select "3. Install workloads"
+1. Select "3. Show workload installation options"
+1. Select "1. Install workloads"
 1. Select "1. Hub: hubName (@@)"
 
 On either the hub or the scale unit environment you can create the workloads on the scale unit using the tool:
 
-1. Select "3. Install workloads"
+1. Select "3. Show workload installation options"
+1. Select "1. Install workloads"
 1. Select "2. Scale unit: scaleUnitName (@A)"
 
 If no error has occurred, your scale unit environment is now either initializing or already running the workloads and ownership of the respective business processes has been transferred from the hub environment to the scale unit.
 
-### 5. Validating workload status
+### 5. Validating workload installation status
 
 You can check that the workloads are running correctly on both the hub and scale unit environment.
 
 On the hub or scale unit environment run the tool with the following commands to see the workload status on the hub:
 
-1. Select "4. Show workloads installation status"
+1. Select "3. Show workload installation options"
+1. Select "2. Show workloads installation status"
 1. Select "1. Hub: HubName (@@)"
 
 On the hub or scale unit environment run the tool with the following commands to see that workload installation status on the scale unit:
 
-1. Select "4. Show workloads installation status"
-1. Select "1. Scale unit: scaleUnitName(@A)"
+1. Select "3. Show workload installation options"
+1. Select "2. Show workloads installation status"
+1. Select "2. Scale unit: scaleUnitName(@A)"
 
 The command will return all running workloads with their status.
 
-![Workload status](ShowWorkloadInstallationStatus.png)
+![Workload installation status](ShowWorkloadInstallationStatus.png)
 
 When all workloads are in "Running" status both on hub and scale unit, the deployment is completed, and you can test the workload functionality in the actual environments.
+
+## Workload Management
+
+### 1. Workload Movement
+In the tool it is possible to move workloads from the spoke to the hub. This step will take all workloads on every scale unit and move them to the hub. This will effectively disable the spoke, so all the work is done on the hub. To re-enable the spoke, see the section below on re-enabling the spoke environments.
+
+To move all workloads to the hub, use the following steps:
+
+1. Select "4. Show workload movement options"
+1. Select "1. Move all workloads to the hub"
+
+This will initiate the movement of all workloads from all scale units to the hub.
+
+### 2. Validating workload movement status
+You can check the status of the movement on the hub using the tool. This will tell you whether a movement on a scale unit is "not started", "in progress" or "finished". To do this on the hub, follow these steps:
+
+1. Select "4. Show workload movement options"
+1. Select "2. Show workload movement status"
+1. Select "1. Hub: HubName (@@)"
+
+This will return a list of workloads with status "in progress" until it is done moving, at which point it will say "finished".
+
+![Workload movement status](ShowWorkloadMovementStatus.png)
+
+The same thing can be done on the spoke:
+
+1. Select "4. Show workload movement options"
+1. Select "2. Show workload movement status"
+1. Select "2. Scale unit: scaleUnitName(@A)"
+
+When the workload movements are finished on both the hub and the spoke, then the movements have been successfully completed.
+
+### 3. Draining/starting the workload data pipelines
+The hub and the spoke communicate by sending packages back and forth. Sometimes it can be necessary to stop this communication, while ensuring that no packages are lost in the process. This is done by draining the workload data pipelines, which is supported by the devTools. All workload data pipelines are drained by following these steps:
+
+1. Select "6. Show workload data pipeline management options"
+1. Select "1. Drain all workload data pipelines"
+
+It may take a few minutes before all the pipelines are drained. If a workload does not have status "Running", an error will occur when draining the workloads.
+
+![Draining all workload data pipelines](DrainWorkloadDataPipelines.png)
+
+If the pipelines have been drained and the user wants to resume the communication, this can be done by starting the workloads. Follow these steps to accomplish this.
+
+1. Select "6. Show workload data pipeline management options"
+1. Select "1. Start all workload data pipelines"
+
+Just like when the workloads are drained there will be an error if the program tries to start a workload that is already running.
+
+### 4. Upgrading workloads definition
+The user may want to upgrade the definitions of the workloads running on the spoke so it matches the definitions stored on the hub. To be able to do this, make sure the workloads are drained. See the section above on draining/starting workloads for reference. Then do the following:
+
+1. Select "5. Upgrade workloads definition"
+1. Type "yes" or "y" when asked if you wish to continue
+
+This will take the definition of the workloads from the hub and create new workload instances on the spoke with these definitions. After the workloads have been upgraded all the data pipelines are started automatically, so it is not necessary to start them in the dev tools.
+
+### 5. Delete workloads
+The user can delete all workloads from an environment. These workloads will no longer be installed on that scale unit. The user can select the environment they want to delete workloads on, for example the following theps delete all workloads on the hub.
+
+1. Select "7. Delete workloads from environment"
+1. Select "1. Hub: HubName (@@)"
+
+The workloads will change their status to "NotInstalled".
+
+## Additional functionality
+
+### 1. Cleaning the storage accounts
+The tool allows the user to clean up the Azure storage account connected to a specific scale unit. This is required if for example the spoke environment needs to be reset. Cleaning up the storage accounts, e.g. on the spoke, can be done through the tool by following these steps:
+
+1. Select "8. Setup tools"
+1. Select "4. Clean up Azure storage account for a scale unit"
+1. Select "2. scale unit: scaleUnitName (@A)"
+
+This will delete all tables and blobs on the storage account. When the storage accounts have been cleaned the batch job services running on the environment must be restarted. To do this open the search bar on the machine and type in "Services". Opening the program with this name should start the window in the image. If the hub and spoke are on different environments, they will each have a batch service called "Microsoft Dynamics 365 Unified Operations: Batch Management Service". If the hub and spoke are on a singleOneBox environment, there will be a service called Microsoft Dynamics 365 Unified Operations: Batch Management Service" and another service called "DynamicsAx" followed by the spoke url, followed by "Batch". Find these services and click the button saying "Restart the service".
+
+![Services](Services.png)
+
+When the services have been restarted open the Command Prompt and run "IISRESET" to reset the internet services on the machine. Once this is done, the storage accounts are effectively cleaned.
+
+![Running IISRESET in the Command Prompt](IISRESET.png)
+
+
+### 2. Syncing a database
+If a database needs to be synced, but you do not wish to run the other initialization steps, the DBSync can be done individually through the tools. To run DBSync, e.g. on the hub, follow these steps:
+
+1. Select "8. Setup tools"
+1. Select "1. Sync DB"
+1. Select "2. Scale unit: scaleUnitName(@A)"
+
+## Re-enabling the spoke environment
+If the user has a hub that has been set up and is running, but wants to re-enable the spoke environment, these are the required steps. First, if any movements have been made recently, make sure that they have been completed. Then do the following:
+
+1. Clean the Azure Storage account for the spoke.
+1. Restore the emptyDB for the spoke. If the user has a DB snapshot, this can be used. This cannot be done in the devTools.
+1. If the user does not have a DB snapshot with the synced DB, the user might need to run the "initialize hybrid topology" step for the spoke after restoring the emptyDB.
+1. Prepare the spoke for workload installation.
+1. Proceed to install workloads on the hub, and then on the spoke.
+
+How to do these steps is described in the sections above. After all the steps has been completed, the workloads should be installed on the hub and the spoke.
+
+## Resetting the hub and spoke environment
+If the user wants to reset both the hub and spoke to their initial state after having installed workloads, the following steps must be applied to clean the environments.
+
+1. Clean the Azure Storage account for the spoke and for the hub.
+1. Restore the initial DB of the hub and restore the emptyDB of the spoke. If the user has DB snapshots, these can be used. This cannot be done in the devTools.
+1. If the user does not have a DB snapshot with the synced DB, the user might need to run the "initialize hybrid topology" step for the spoke and for the hub.
+1. Prepare the hub and the spoke for workload installation.
+1. Proceed to install workloads on the hub, and then on the spoke.
+
+How to do these steps is described in the sections above. After completing the steps the spoke should be re-enabled and running.
+
+###
