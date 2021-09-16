@@ -400,8 +400,10 @@ If a database needs to be synced, but you do not wish to run the other initializ
 If the user has a hub that has been set up and is running, but wants to re-enable the spoke environment, these are the required steps. First, if any movements have been made recently, make sure that they have been completed. Then do the following:
 
 1. Clean the Azure Storage account for the spoke.
-1. Restore the emptyDB for the spoke. If the user has a DB snapshot, this can be used. This cannot be done in the devTools.
-1. If the user does not have a DB snapshot with the synced DB, the user might need to run the "initialize hybrid topology" step for the spoke after restoring the emptyDB.
+1. Restore the emptyDB for the spoke.
+1. Update the scale unit id with a new id (e.g. @B) in UserConfig file. Update the workload instances definitions in the same file accordingly.
+1. Delete workload instances on the hub.
+1. Run the "initialize hybrid topology" step for the spoke.
 1. Prepare the spoke for workload installation.
 1. Proceed to install workloads on the hub, and then on the spoke.
 
