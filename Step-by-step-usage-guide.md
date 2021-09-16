@@ -402,7 +402,7 @@ If the user has a hub that has been set up and is running, but wants to re-enabl
 1. Clean the Azure Storage account for the spoke.
 1. Restore the emptyDB for the spoke.
 1. Update the scale unit id with a new id (e.g. @B) in UserConfig file. Update the workload instances definitions in the same file accordingly.
-1. Delete workload instances on the hub.
+1. Delete workload instances only on the hub. As shown [here](https://github.com/microsoft/SCMScaleUnitDevTools/wiki/Step-by-step-usage-guide#5-delete-workloads)
 1. Run the "initialize hybrid topology" step for the spoke.
 1. Prepare the spoke for workload installation.
 1. Proceed to install workloads on the hub, and then on the spoke.
