@@ -25,7 +25,7 @@
   * [Additional functionality](#additional-functionality)
     + [1. Cleaning the storage accounts](#1-cleaning-the-storage-accounts)
     + [2. Syncing a database](#2-syncing-a-database)
-  * [Re-enabling the spoke environment](#reenabling-the-spoke-environment)
+  * [Re-enabling the spoke environment](#re-enabling-the-spoke-environment)
   * [Resetting the hub and spoke environment](#resetting-the-hub-and-spoke-environment)
 
 ## Introduction
