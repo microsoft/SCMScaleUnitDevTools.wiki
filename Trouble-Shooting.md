@@ -7,6 +7,8 @@
 - [Error symptom: Installing workloads on hub failed. Unhandled exception 500. "An exception occured when invoking the operation - Cannot create a record in Azure Active Directory applications (SysAADClientTable). Name: ScaleUnits, Admin. The record already exists."](#error-symptom-installing-workloads-on-hub-failed-unhandled-exception-500-an-exception-occured-when-invoking-the-operation---cannot-create-a-record-in-azure-active-directory-applications-sysaadclienttable-name-scaleunits-admin-the-record-already-exists)
 - [Error symptom "The SSL connection could not be established, see inner exception", with the inner exception looking like "The remote certificate is invalid according to the validation procedure."](#error-symptom-the-ssl-connection-could-not-be-established-see-inner-exception-with-the-inner-exception-looking-like-the-remote-certificate-is-invalid-according-to-the-validation-procedure)
 - [Known issue: Upload sessions fail in LCS Cloud-hosted dev boxes for `EcoResProductDimensionGroup`](#known-issue-upload-sessions-fail-in-lcs-cloud-hosted-dev-boxes-for-ecoresproductdimensiongroup)
+- [Known issue: Initial upload session fails for SYS in Spoke](#known-issue-initial-upload-session-fails-for-sys-in-spoke)
+- [Known issue: Stuck during drain/start](#known-issue-stuck-during-drainstart)
 
 ## Known limitation: Support for custom fields that have been added via UI (no AOT elements) 
 Custom fields refer to fields created through personalization using [this feature](https://docs.microsoft.com/en-us/dynamics365/fin-ops-core/fin-ops/get-started/user-defined-fields). Custom field support for the hybrid topology was included in SCM build 10.0.17. Support will be added in build 10.0.18. 
