@@ -99,6 +99,8 @@ Delete from FeatureManagementState
 Delete from SysFeatureStateV0
 ```
 
+This issue occurs if you login and move around forms on the Spoke before initial SYS workload is fully synchronized (the moving around forms will auto generate bad records).
+
 ## Known issue: Stuck during drain/start
 
 If you have many workload instances deployed, you can end up in a situation where draining or starting all workloads pegs the Batch node(s).
