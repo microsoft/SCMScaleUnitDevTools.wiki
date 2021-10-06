@@ -83,3 +83,26 @@ For some reason, Retail (Commerce) data is seeded in empty-DB cloud-hosted devel
 To mitigate the issue, check if the row in `EcoResProductDimensionGroup` is 'Retail Kit' and if so truncate the table before Resetting the failed upload sessions.
 
 We're investigating this issue internally and will try to stop cloud-hosted developer machines from seeding Retail data.
+
+## Known issue: Initial upload session fails for SYS in Spoke
+
+If the initial sync of SYS fails in Spoke (`RetailCDXUploadSession`) with errors like 'Duplicate' for the below tables, just clear them out in the Spoke and `Reset` the package (set `TryCount = 0` in SQL or click the button from the menu item of the same name).
+
+```sql
+Delete from NumberSequenceTable
+Delete from NumberSequenceReference
+Delete from NumberSequenceScope
+Delete from FeatureManagementMetadata
+Delete from FeatureManagementState
+Delete from SysFeatureStateV0
+```
+
+## Known issue: Stuck during drain/start
+
+If you have many workload instances deployed, you can end up in a situation where draining or starting all workloads pegs the Batch node(s).
+
+Make sure to set MaxBatchSessions to `N+1`, where `N` is the number of workload instances deployed:
+
+```sql
+Update batchserverconfig set maxbatchsessions = 8
+```
