@@ -16,6 +16,7 @@
     + [3. Connecting the scale unit to the hub](#3-connecting-the-scale-unit-to-the-hub)
     + [4. Installing the workloads](#4-installing-the-workloads)
     + [5. Validating workload status](#5-validating-workload-status)
+  * [Automatic deployment](#automatic-deployment)
   * [Workload management](#workload-management)
     + [1. Workload movement](#1-workload-movement)
     + [2. Validating workload movement status](#2-validating-workload-movement-status)
@@ -221,7 +222,7 @@ In case of an error, follow the guidance presented by the tool to solve the issu
 
 > If you find issues with using the tool that are not showing self-explanatory error messages, [please feel free to open an issue here](https://github.com/microsoft/SCMScaleUnitDevTools/issues).
 
-You use the configuration tool in the following steps:
+You use the configuration tool in the following steps. From version 3.14 and forward these steps can also [be performed automatically](#automatic-deployment):
 
 ### 1. Initialize the hybrid topology (hub)
 
@@ -306,6 +307,26 @@ The command will return all running workloads with their status.
 ![Workload installation status](ShowWorkloadInstallationStatus.png)
 
 When all workloads are in "Running" status both on hub and scale unit, the deployment is completed, and you can test the workload functionality in the actual environments.
+
+## Automatic Deployment
+In version 3.14 and forward of the tool it is possible to run the steps above automatically from the command line. However, this feature only works in a single one box environment.
+Navigate to the directory where the `CLI.exe` file is. From here run the following command:
+
+`$ ./CLI.exe --single-box-deploy`
+
+This will run all the initialization, configuration and installation steps described above without requiring user input. The program will terminate when all workloads are installed.
+The AX DB used for the spoke must be restored to the emptyDB before deploying if it is not already empty.
+
+If the user wants to clear all azure storage accounts connected to the hub and spoke, this can also be done directly from the command line. Running the command 
+
+`$ ./CLI.exe --clean-storage`
+
+will clean everything stored in the Azure storage. Running
+
+`$ ./CLI.exe --single-box-deploy --clean-storage`
+
+will first clean the Azure storage and then run the deploy procedure.
+
 
 ## Workload Management
 
