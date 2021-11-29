@@ -230,7 +230,7 @@ On the hub OneBox environment run the tool and run the following steps:
 
 1. Select "1. Initialize the hybrid topology"
 1. Select "1. Hub: hubName (@@)"
-1. Select "1. Stop services"
+1. Press <kbd>Enter</kbd> to run all steps.
 
     ![Command option for initializing the hybrid topology as a Hub environment](InitializeHubOneBox.png)
 
@@ -246,7 +246,7 @@ On the scale unit environment run the tool and run the following steps:
 
 1. Select "1. Initialize the hybrid topology"
 1. Select "2. Scale Unit: scaleUnitName (@A)"
-1. Select "1. Stop services"
+1. Press <kbd>Enter</kbd> to run all steps.
 
     The command will stop the service and the run the remaining commands to complete the action.
 
