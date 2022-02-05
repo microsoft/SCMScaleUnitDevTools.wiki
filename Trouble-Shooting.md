@@ -110,3 +110,5 @@ Make sure to set MaxBatchSessions to `N+1`, where `N` is the number of workload 
 ```sql
 Update batchserverconfig set maxbatchsessions = 8
 ```
+
+From version 3.15 of the tool and forward, this is included in the initialization step, which automatically sets the MaxBatchSessions to 16.

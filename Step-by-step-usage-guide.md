@@ -24,8 +24,11 @@
     + [4. Upgrading workloads definition](#4-upgrading-workloads-definition)
     + [5. Delete workloads](#5-delete-workloads)
   * [Additional functionality](#additional-functionality)
-    + [1. Cleaning the storage accounts](#1-cleaning-the-storage-accounts)
-    + [2. Syncing a database](#2-syncing-a-database)
+    + [Syncing a database](#syncing-a-database)
+    + [Cleaning the storage accounts](#cleaning-the-storage-accounts)
+	+ [Disable Spoke](#disable-spoke)
+	+ [Update scale unit ID](#update-scale-unit-id)
+	+ [Import workloads from Azure Storage](#import-workloads-from-azure-storage)
   * [Re-enabling the spoke environment](#re-enabling-the-spoke-environment)
   * [Resetting the hub and spoke environment](#resetting-the-hub-and-spoke-environment)
 
@@ -226,7 +229,7 @@ If the user wants to clear all azure storage accounts connected to the hub and s
 
 `$ ./CLI.exe --clean-storage`
 
-will clean everything stored in the Azure storage. Running
+will clean everything stored in the Azure storage for both hub and spoke. Running
 
 `$ ./CLI.exe --single-box-deploy --clean-storage`
 
@@ -393,14 +396,29 @@ The workloads will change their status to "NotInstalled".
 
 ## Additional functionality
 
-### 1. Cleaning the storage accounts
+As of version 3.13 of the tool, the user can select a subset of the initialization steps to run. This allows the user to run SyncDB in isolation, as well as restarting IIS services through the tool.
+
+### Syncing a database
+If a database needs to be synced, but you do not wish to run the other initialization steps. To run DBSync, e.g. on the hub, follow these steps:
+
+1. Select "1. Initialize the hybrid topology"
+1. Select "1. Hub: HubName (@@)"
+1. Select "3. Run DB Sync"
+
+### Cleaning the storage accounts
 The tool allows the user to clean up the Azure storage account connected to a specific scale unit. This is required if for example the spoke environment needs to be reset. Cleaning up the storage accounts, e.g. on the spoke, can be done through the tool by following these steps:
 
 1. Select "8. Setup tools"
 1. Select "4. Clean up Azure storage account for a scale unit"
 1. Select "2. scale unit: scaleUnitName (@A)"
 
-This will delete all tables and blobs on the storage account. When the storage accounts have been cleaned the batch job services running on the environment must be restarted. To do this open the search bar on the machine and type in "Services". Opening the program with this name should start the window in the image. If the hub and spoke are on different environments, they will each have a batch service called "Microsoft Dynamics 365 Unified Operations: Batch Management Service". If the hub and spoke are on a singleOneBox environment, there will be a service called Microsoft Dynamics 365 Unified Operations: Batch Management Service" and another service called "DynamicsAx" followed by the spoke url, followed by "Batch". Find these services and click the button saying "Restart the service".
+This will delete all tables and blobs on the storage account. When the storage accounts have been cleaned the batch job services running on the environment must be restarted for the change to take effect. This can be done through the tool by using the initialization steps. For the spoke, this would be:
+
+1. Select "1. Initialize the hybrid topology"
+1. Select "2. Scale unit: scaleUnitName(@A)"
+1. Enter "1,8" to select "Stop services" and "Start services"
+
+The services can also be restarted manually. To do this open the search bar on the machine and type in "Services". Opening the program with this name should start the window in the image. If the hub and spoke are on different environments, they will each have a batch service called "Microsoft Dynamics 365 Unified Operations: Batch Management Service". If the hub and spoke are on a singleOneBox environment, there will be a service called Microsoft Dynamics 365 Unified Operations: Batch Management Service" and another service called "DynamicsAx" followed by the spoke url, followed by "Batch". Find these services and click the button saying "Restart the service".
 
 ![Services](Services.png)
 
@@ -408,13 +426,31 @@ When the services have been restarted open the Command Prompt and run "IISRESET"
 
 ![Running IISRESET in the Command Prompt](IISRESET.png)
 
-
-### 2. Syncing a database
-If a database needs to be synced, but you do not wish to run the other initialization steps, the DBSync can be done individually through the tools. To run DBSync, e.g. on the hub, follow these steps:
+### Disable spoke
+If the user wants to disable the spoke, this can be done by disabling the scale unit feature through the tool. To do this, follow the steps:
 
 1. Select "8. Setup tools"
-1. Select "1. Sync DB"
-1. Select "2. Scale unit: scaleUnitName(@A)"
+1. Select "4. Clean up Azure storage account for a scale unit"
+1. Select "2. scale unit: scaleUnitName (@A)"
+
+These steps will include running SyncDb and can take some time.
+
+### Update scale unit ID
+In case the scale unit ID needs to be changed, the webconfig will need to be updated. After updating the configuration file accordingly, run the following steps:
+
+1. Select "8. Setup tools"
+1. Select "3. Update scale unit id"
+1. Select "1. scale unit: scaleUnitName (@A)"
+
+### Import workloads from Azure Storage
+Workloads can be imported from one Azure Storage to another using a SAS token. A SAS token can be obtained either from a Geneva action or directly from the Azure Portal. The SAS token should point to the container that has the workloads in it. This will be the one named "sysworkloadinstancesharedserviceunitstorage". Once the user has the SAS token, follow these steps:
+
+1. Select "8. Setup tools"
+1. Select "5. Import workloads from Azure storage blob with SAS url"
+1. Select "2. scale unit: scaleUnitName (@A)" (Or another scale unit)
+1. Paste the SAS token and press <kbd>Enter</kbd> 
+
+This will copy the workload blob to the new Azure storage. If this storage already had a blob with workloads, this blob will be overwritten.
 
 ## Re-enabling the spoke environment
 If the user has a hub that has been set up and is running, but wants to re-enable the spoke environment, these are the required steps. First, if any movements have been made recently, make sure that they have been completed. Then do the following:
