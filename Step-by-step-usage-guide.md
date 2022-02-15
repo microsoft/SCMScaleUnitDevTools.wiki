@@ -219,6 +219,8 @@ Use a Command Prompt **under administrative permissions** navigate to the direct
 ## Automatic Deployment
 Automatic deployment is used to run through all the steps required to set up the hub and spoke environment and install workloads. When using automatic deployment, no user input is required. The program will inform the user when the deployment is done or when an error occurs.
 
+Note: If this is not the first time the spoke is deployed, the AX DB used for the spoke must be restored to the emptyDB before deploying.
+
 ### Single box deployment
 In version 3.14 and forward of the tool it is possible to run the steps above automatically from the command line on a single box environment.
 Navigate to the directory where the `CLI.exe` file is. From here run the following command:
@@ -226,7 +228,6 @@ Navigate to the directory where the `CLI.exe` file is. From here run the followi
 `$ ./CLI.exe --single-box-deploy`
 
 This will run all the initialization, configuration and installation steps described above without requiring user input. The program will terminate when all workloads are installed.
-The AX DB used for the spoke must be restored to the emptyDB before deploying if it is not already empty.
 
 ### Multi box deployment
 Two separate operations must be performed in order to deploy on a multi box environment. First, the hub must be deployed. This is done by running the following command on the hub:
@@ -242,6 +243,7 @@ Once this command is finished, the hub and spoke environments are deployed.
 ## Manual Deployment
 
 If you are not using the automatic deployment, the tool provides a command interface where you select the different operations using the keyboard.
+
 ![CLI command interface](CLI1.png)
 
 In case of an error, follow the guidance presented by the tool to solve the issue(s) and go once more through the steps in the section - all actions are idempotent, but still take time.
