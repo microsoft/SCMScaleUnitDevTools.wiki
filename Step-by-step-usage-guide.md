@@ -217,7 +217,10 @@ Once you have created the configuration file you need to copy the tool and confi
 Use a Command Prompt **under administrative permissions** navigate to the directory of the tool and start the tool CLI.exe.
 
 ## Automatic Deployment
-In version 3.14 and forward of the tool it is possible to run the steps above automatically from the command line. However, this feature only works in a single one box environment.
+Automatic deployment is used to run through all the steps required to set up the hub and spoke environment and install workloads. When using automatic deployment, no user input is required. The program will inform the user when the deployment is done or when an error occurs.
+
+### Single box deployment
+In version 3.14 and forward of the tool it is possible to run the steps above automatically from the command line on a single box environment.
 Navigate to the directory where the `CLI.exe` file is. From here run the following command:
 
 `$ ./CLI.exe --single-box-deploy`
@@ -225,20 +228,20 @@ Navigate to the directory where the `CLI.exe` file is. From here run the followi
 This will run all the initialization, configuration and installation steps described above without requiring user input. The program will terminate when all workloads are installed.
 The AX DB used for the spoke must be restored to the emptyDB before deploying if it is not already empty.
 
-If the user wants to clear all azure storage accounts connected to the hub and spoke, this can also be done directly from the command line. Running the command 
+### Multi box deployment
+Two separate operations must be performed in order to deploy on a multi box environment. First, the hub must be deployed. This is done by running the following command on the hub:
 
-`$ ./CLI.exe --clean-storage`
+`$ ./CLI.exe --hub-deploy`
 
-will clean everything stored in the Azure storage for both hub and spoke. Running
+After the hub has been deployed, the spoke can be deployed. It is very important that the first command is completely finished before the spoke is deployed. To deploy the spoke, run the following command on the spoke:
 
-`$ ./CLI.exe --single-box-deploy --clean-storage`
+`$ ./CLI.exe --spoke-deploy`
 
-will first clean the Azure storage and then run the deploy procedure.
-
+Once this command is finished, the hub and spoke environments are deployed.
 
 ## Manual Deployment
 
-If you are not using the automatic deployment, for example if you are on a multi box environment, the tool provides a command interface where you select the different operations using the keyboard.
+If you are not using the automatic deployment, the tool provides a command interface where you select the different operations using the keyboard.
 ![CLI command interface](CLI1.png)
 
 In case of an error, follow the guidance presented by the tool to solve the issue(s) and go once more through the steps in the section - all actions are idempotent, but still take time.
@@ -362,21 +365,31 @@ The same thing can be done on the spoke:
 When the workload movements are finished on both the hub and the spoke, then the movements have been successfully completed.
 
 ### 3. Draining/starting the workload data pipelines
-The hub and the spoke communicate by sending packages back and forth. Sometimes it can be necessary to stop this communication, while ensuring that no packages are lost in the process. This is done by draining the workload data pipelines, which is supported by the devTools. All workload data pipelines are drained by following these steps:
+The hub and the spoke communicate by sending packages back and forth. Sometimes it can be necessary to stop this communication, while ensuring that no packages are lost in the process. This is done by draining the workload data pipelines, which is supported by the devTools.
+
+Draining and starting workload pipelines can be done by running the tool with command line arguments. It may take a few minutes before all the pipelines are drained. If a workload does not have status "Running", an error will occur when draining the workloads. To drain all pipelines on all scaleunits run the following command:
+
+`$ ./CLI.exe --drain-pipelines`
+
+If the pipelines have been drained and the user wants to resume the communication, this can be done by starting the workloads. To start all pipelines on all environments run:
+
+`$ ./CLI.exe --start-pipelines`
+
+Just like when the workloads are drained there will be an error if the program tries to start a workload that is already running.
+
+The actions can also be performed through the UI. All workload data pipelines are drained by following these steps:
 
 1. Select "6. Show workload data pipeline management options"
-1. Select "1. Drain all workload data pipelines"
-
-It may take a few minutes before all the pipelines are drained. If a workload does not have status "Running", an error will occur when draining the workloads.
+1. Select "1. Drain workload data pipelines"
+1. Press <kbd>Enter</kbd> to drain on all environments.
 
 ![Draining all workload data pipelines](DrainWorkloadDataPipelines.png)
 
-If the pipelines have been drained and the user wants to resume the communication, this can be done by starting the workloads. Follow these steps to accomplish this.
+Follow these steps to start workload pipelines:
 
 1. Select "6. Show workload data pipeline management options"
-1. Select "1. Start all workload data pipelines"
-
-Just like when the workloads are drained there will be an error if the program tries to start a workload that is already running.
+1. Select "1. Start workload data pipelines"
+1. Press <kbd>Enter</kbd> to start on all environments.
 
 ### 4. Upgrading workloads definition
 The user may want to upgrade the definitions of the workloads running on the spoke so it matches the definitions stored on the hub. To be able to do this, make sure the workloads are drained. See the section above on draining/starting workloads for reference. Then do the following:
@@ -406,13 +419,19 @@ If a database needs to be synced, but you do not wish to run the other initializ
 1. Select "3. Run DB Sync"
 
 ### Cleaning the storage accounts
-The tool allows the user to clean up the Azure storage account connected to a specific scale unit. This is required if for example the spoke environment needs to be reset. Cleaning up the storage accounts, e.g. on the spoke, can be done through the tool by following these steps:
+The tool allows the user to clean up the Azure storage account connected to a specific scale unit. This is required if for example the spoke environment needs to be reset. Cleaning up the storage accounts, e.g. on the spoke, can be done through the tool by running the executable with the following argument:
+
+`$ ./CLI.exe --clean-storage`
+
+This will clean everything stored in the Azure storage for both hub and spoke. This argument can be combined with other arguments, in which case the storage is cleaned first.
+
+Cleaning the storage accounts can also be done through the UI. This is done by following these steps:
 
 1. Select "8. Setup tools"
 1. Select "4. Clean up Azure storage account for a scale unit"
 1. Select "2. scale unit: scaleUnitName (@A)"
 
-This will delete all tables and blobs on the storage account. When the storage accounts have been cleaned the batch job services running on the environment must be restarted for the change to take effect. This can be done through the tool by using the initialization steps. For the spoke, this would be:
+When the storage accounts have been cleaned the batch job services running on the environment must be restarted for the change to take effect. This can be done through the tool by using the initialization steps. For the spoke, this would be:
 
 1. Select "1. Initialize the hybrid topology"
 1. Select "2. Scale unit: scaleUnitName(@A)"
