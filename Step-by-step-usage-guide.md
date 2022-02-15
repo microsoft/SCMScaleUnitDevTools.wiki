@@ -382,7 +382,7 @@ Just like when the workloads are drained there will be an error if the program t
 The user may want to upgrade the definitions of the workloads running on the spoke so it matches the definitions stored on the hub. To be able to do this, make sure the workloads are drained. See the section above on draining/starting workloads for reference. Then do the following:
 
 1. Select "5. Upgrade workloads definition"
-1. Type "yes" or "y" when asked if you wish to continue
+1. Press <kbd>Enter</kbd> to upgrade all environments
 
 This will take the definition of the workloads from the hub and create new workload instances on the spoke with these definitions. After the workloads have been upgraded all the data pipelines are started automatically, so it is not necessary to start them in the dev tools.
 
